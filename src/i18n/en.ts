@@ -936,15 +936,15 @@ export const en: Dict = {
       caption: 'CISP console, publications: every version of each dataset, with what changed.',
     },
     cispDeliveries: {
-      alt: 'CISP console, the deliveries of a subscription in the last 24 hours: one failed after three attempts, with a retry button, and one delivered.',
-      caption: 'CISP console, a subscription: each delivery with its attempts and result.',
+      alt: 'CISP console, a subscription: its datasets, last success and consecutive failures, counters of deliveries by state, and the deliveries of the last 24 hours, one failed after three attempts with a retry button and one delivered.',
+      caption: 'CISP console, a subscription: its state, and each delivery with its attempts and result.',
     },
     anspRestriction: {
       alt: 'ANSP console, an active restriction: the actions extend and end now, the time window, U-space airspace, zone type, limits and reason, the delivery state for the CISP and the DSS, and the restricted volume drawn on a map of the city.',
       caption: 'ANSP console, a restriction: its window, limits and reason, its volume on the map, and the delivery state for each destination.',
     },
     anspInbox: {
-      alt: 'ANSP console, coordination inbox: an escalated non-conformance notice and an intent notice from a USSP, with the details of the selected notice and an acknowledge button.',
+      alt: 'ANSP console, coordination inbox: an escalated non-conformance notice from a USSP awaiting acknowledgement, its details with the operational intent concerned, an acknowledge button, and the volumes on a map.',
       caption: 'ANSP console, coordination inbox: notices from USSPs, escalated ones first.',
     },
     anspAdapters: {

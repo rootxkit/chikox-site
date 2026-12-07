@@ -15,7 +15,7 @@ interface Props {
 
 const { locale, id, eager = false, sizes = '(min-width: 76rem) 70rem, 94vw' } = Astro.props;
 const d = t(locale);
-const f = SHOTS[id];
+const f = SHOTS[id][locale];
 const text = d.shots[id];
 const halfSrc = f.half ? f.src.replace(/\.webp$/, `-${f.half}.webp`) : null;
 const srcset = halfSrc ? `${halfSrc} ${f.half}w, ${f.src} ${f.width}w` : undefined;

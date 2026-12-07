@@ -32,7 +32,7 @@ npm run verify    # check, build, link check and forbidden-string check
 | `src/components/pages/` | One component per page type |
 | `src/components/Architecture.astro`, `Pipeline.astro` | Inline SVG diagrams; colours follow the theme |
 | `src/components/Shot.astro`, `src/data/shots.ts` | Product screenshots in framed figures. Files and sizes are in `shots.ts`; alt text and captions are in the dictionaries |
-| `public/shots/` | The screenshots, as WebP, each with a half-width variant where it is wide enough |
+| `public/shots/` | The screenshots, as WebP, one per language (`<name>.en.webp`, `<name>.ka.webp`), each with a 720 px variant where it is wide enough |
 | `src/styles/global.css` | Design tokens for the light and dark themes, type scale and shared components |
 | `public/theme.js` | Theme toggle: follows the system setting until the visitor picks a theme |
 | `src/pages/404.astro`, `sitemap.xml.ts`, `robots.txt.ts` | 404 page (both languages), sitemap with hreflang alternates, robots |
