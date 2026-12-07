@@ -9,148 +9,220 @@ export const en: Dict = {
     skipToContent: 'Skip to content',
     menu: 'Menu',
     primaryNav: 'Main navigation',
-    systemsNav: 'Systems',
     languageSwitch: 'Language',
+    themeToggle: 'Dark theme',
     footerTagline:
-      'A platform designed for national-scale U-space. It observes and informs; it never commands an aircraft.',
+      'A U-space platform for authorities, air navigation service providers, U-space service providers and drone operators. It observes and informs; it never commands an aircraft.',
     footerSystems: 'Systems',
     footerSite: 'Site',
     footerContact: 'Contact',
-    readMore: 'Read more',
-    systemsHeading: 'The four systems',
-    whatItDoes: 'What it does',
-    whatItDoesNot: 'What it deliberately does not do',
+    learnMore: 'Learn more',
+    whoUsesIt: 'Who uses it',
+    capabilities: 'What it does',
+    screens: 'In the product',
+    byDesign: 'Where its role ends',
     interfacesAndStandards: 'Interfaces and standards',
     worksWith: 'Works with',
-    backToPlatform: 'Platform overview',
-    ogImageAlt: 'chikox — U-space airspace platform',
+    allSystems: 'All four systems',
+    enlarge: 'Open the image at full size',
+    scrollHint: 'Scroll sideways to see the whole diagram.',
+    ogImageAlt: 'chikox — U-space platform',
   },
   nav: {
     home: 'Home',
-    platform: 'Platform',
+    how: 'How it works',
+    platform: 'The four systems',
     authority: 'Authority',
-    ansp: 'ANSP',
     cisp: 'CISP',
     ussp: 'USSP',
-    sensors: 'Sensors',
-    security: 'Security & standards',
-    openSource: 'Open source',
+    ansp: 'ANSP',
+    sensors: 'Sensors and Remote ID',
+    security: 'Security and reliability',
+    openSource: 'Standards and open source',
+    contact: 'Contact',
+  },
+  navShort: {
+    home: 'Home',
+    how: 'How it works',
+    platform: 'Systems',
+    authority: 'Authority',
+    cisp: 'CISP',
+    ussp: 'USSP',
+    ansp: 'ANSP',
+    sensors: 'Remote ID',
+    security: 'Security',
+    openSource: 'Standards',
     contact: 'Contact',
   },
   meta: {
     home: {
-      title: 'chikox — U-space airspace platform',
+      title: 'chikox — U-space platform for drone traffic management',
       description:
-        'chikox is a platform designed for national-scale U-space: four cooperating systems and receive-only sensors that register drones, publish airspace information, support flight planning and watch the sky. It never commands an aircraft.',
+        'chikox is a U-space platform: four connected systems and Remote ID receivers that register drones, publish airspace, decide flight requests and show low-altitude traffic to the people responsible for it.',
+    },
+    how: {
+      title: 'How it works',
+      description:
+        'A drone operator’s journey through chikox, from registration to a monitored flight, and what happens in every system when the airspace changes.',
     },
     platform: {
-      title: 'Platform',
+      title: 'The four systems',
       description:
-        'How the four chikox systems, the sensors and the shared judgement library fit together, and what the platform deliberately does not do.',
+        'Authority, CISP, USSP and ANSP: the four chikox systems, what each one is responsible for, what they share and how the platform is delivered.',
     },
     authority: {
       title: 'Authority',
       description:
-        'The oversight system: registry of operators, drones and remote pilots, geographical zones, violations and incidents, occurrence reports and the audit log.',
-    },
-    ansp: {
-      title: 'ANSP',
-      description:
-        'The U-space interface of an air navigation service provider: dynamic restrictions, the manned traffic picture and coordination with USSPs.',
+        'The oversight system: the registry of operators, drones and remote pilots, certificates and the public register, a live airspace picture, violations, incidents and the audit log.',
     },
     cisp: {
       title: 'CISP',
       description:
-        'The Common Information Service: validates, versions, signs and serves zones, U-space airspace and restrictions to every subscriber.',
+        'The common information service: validates, versions, signs and delivers geo-zones, U-space airspace, dynamic restrictions and the list of certified USSPs, with a public map.',
     },
     ussp: {
       title: 'USSP',
       description:
-        'A reference U-space Service Provider: operator portal, network identification, flight authorisation, conformance monitoring and traffic information.',
+        'The U-space service provider: an operator portal and API for flight intents, traffic information, alerts, geo-awareness and weather, and a supervisor console.',
+    },
+    ansp: {
+      title: 'ANSP',
+      description:
+        'The air navigation service provider’s system: manned traffic from surveillance, temporary restrictions declared once and published everywhere, and coordination with drone traffic.',
     },
     sensors: {
-      title: 'Sensors',
+      title: 'Sensors and Remote ID',
       description:
-        'Remote ID and ADS-B receivers: what they hear, how a receiver connects and why every sensor is receive-only.',
+        'Direct and network Remote ID in chikox: how receivers report, how every track is identified against the registry and how unknown drones appear.',
     },
     security: {
-      title: 'Security & standards',
+      title: 'Security and reliability',
       description:
-        'The security principles of the platform and the regulations and standards it is built against.',
+        'How chikox protects accounts, personal data and records, and how it behaves when a source or a connection fails.',
     },
     openSource: {
-      title: 'Open source',
+      title: 'Standards and open source',
       description:
-        'The public components of chikox: the shared Go judgement library and the shared UI kit.',
+        'The regulations and standards chikox follows, and the two components published under the Apache License 2.0.',
     },
     contact: {
       title: 'Contact',
-      description: 'How to reach chikox.',
+      description: 'Write to chikox to arrange a demonstration or discuss a deployment.',
     },
   },
+  cta: {
+    title: 'See it from your own seat',
+    body: 'Tell us which role you hold: authority, air navigation service provider, U-space service provider or operator. We will show you the platform from that side.',
+    button: 'Contact us',
+  },
   home: {
-    eyebrow: 'U-space airspace platform',
-    title: 'One picture of the low-altitude airspace, from independent sources.',
+    eyebrow: 'U-space platform',
+    title: 'Drone traffic management for a whole airspace.',
     lead:
-      'chikox is a platform designed for national-scale U-space. Four cooperating systems and a network of receive-only sensors keep the registry, publish airspace information, support flight planning and watch the sky. It observes and informs; it never commands an aircraft.',
-    primaryCta: 'See the platform',
+      'chikox is a U-space platform. It gives an aviation authority, an air navigation service provider, U-space service providers and drone operators one connected set of systems to register drones, publish airspace, decide flight requests and see low-altitude traffic as it happens.',
+    primaryCta: 'How it works',
     secondaryCta: 'Request a demonstration',
-    systemsTitle: 'Four systems, one ecosystem',
+    audienceTitle: 'Who it is for',
+    audiences: [
+      {
+        title: 'Aviation authorities',
+        body: 'Keep the registry, certify service providers, define geo-zones and U-space airspace, and oversee traffic from an independent picture.',
+      },
+      {
+        title: 'Air navigation service providers',
+        body: 'Bring manned traffic into U-space, declare a temporary restriction once and see that every provider has received it.',
+      },
+      {
+        title: 'U-space service providers',
+        body: 'Serve operators with flight authorisation, traffic information, alerts, geo-awareness and weather, with a console for the supervisor on duty.',
+      },
+      {
+        title: 'Drone operators',
+        body: 'File a flight intent from the portal or from fleet software, get a decision with its reasons, and fly with live traffic and alerts.',
+      },
+    ],
+    systemsTitle: 'Four systems, one platform',
     systemsLead:
-      'Each system has a single role from the EU U-space model and talks to the others through standard or published interfaces.',
-    flowTitle: 'How it works',
-    flowLead:
-      'Every position comes from a source with a known level of trust, is checked against the registry and judged once, in one shared library. The result goes to people, never to an aircraft.',
-    flow: {
-      label: 'How it works: receive, identify, judge, inform',
-      steps: [
-        { title: 'Receive', lines: ['Remote ID, ADS-B,', 'network identification,', 'operator telemetry'] },
-        { title: 'Identify', lines: ['each track checked', 'against the registry'] },
-        { title: 'Judge', lines: ['zones, height limit,', 'conformance, proximity'] },
-        { title: 'Inform', lines: ['alerts to people,', 'publications, records'] },
-      ],
-      links: [[], [], []],
-    },
-    principlesTitle: 'Design principles',
+      'Each system takes one role of the EU U-space model and exchanges information with the others through standard, documented interfaces.',
+    howTitle: 'How it works',
+    howLead:
+      'A flight passes through every system. The operator sees one portal; behind it, each role does its part.',
+    howSteps: [
+      {
+        title: 'Register',
+        body: 'The authority registers the operator, its drones and its remote pilots and issues the registration number.',
+      },
+      {
+        title: 'Plan',
+        body: 'The operator files a flight intent with a USSP. It is checked against the registry, the published airspace and other flights.',
+      },
+      {
+        title: 'Decide',
+        body: 'The answer names every reason: authorised with an authorisation number, or rejected with the conflicts listed.',
+      },
+      {
+        title: 'Fly',
+        body: 'During the flight the USSP monitors conformance and sends traffic information and alerts to the operator.',
+      },
+      {
+        title: 'Oversee',
+        body: 'The authority sees the flight through Remote ID receivers and every USSP, checked against the registry. Every act is recorded.',
+      },
+    ],
+    howCta: 'Follow a flight step by step',
+    shotsTitle: 'The product',
+    shotsLead:
+      'Consoles and portals share one design, two languages and light and dark themes, and adapt from a phone to a control-room display.',
+    principlesTitle: 'Built on four principles',
     principles: [
       {
-        title: 'Observer only',
-        body: 'No part of the platform has a path to an aircraft. It does not upload missions, change flight modes or geofence a vehicle. Alerts and advice go to people.',
+        title: 'It observes and informs',
+        body: 'No part of the platform sends anything to an aircraft. Decisions, traffic information and alerts go to people: operators, supervisors and inspectors.',
       },
       {
-        title: 'Receive-only sensors',
-        body: 'Receivers listen and report. The radio broadcast cannot be authenticated, so the receiver is: every report it sends is signed.',
+        title: 'Nothing is hidden silently',
+        body: 'A source that is late, stale or switched off is shown as such, with its age and the reason. An empty screen never stands in for an empty sky.',
       },
       {
-        title: 'One judgement, one place',
-        body: 'Zone, height, identification and proximity judgements live once, in a shared library pinned by test vectors, so every system decides the same way.',
+        title: 'Every act is recorded',
+        body: 'Changes, exports and reads of personal data are written to an append-only, hash-chained audit log that can be verified.',
       },
       {
         title: 'Standard interfaces',
-        body: 'Systems exchange information through ASTM, EUROCAE and documented OpenAPI contracts, so a third-party USSP can join on equal terms.',
+        body: 'Systems talk through ASTM and EUROCAE formats and documented APIs, so another service provider can connect on the same terms.',
       },
     ],
-    sensorsTitle: 'Sensors on the ground',
-    sensorsBody:
-      'Remote ID receivers hear the identification that drones broadcast over Bluetooth and Wi-Fi. ADS-B receivers hear manned aircraft on 1090 MHz. Both only listen, and both report over authenticated, encrypted links.',
-    sensorsCta: 'How the sensors work',
+    standardsTitle: 'Standards',
+    standardsLead: 'The platform follows the EU U-space framework and the standards its roles exchange data in.',
+    standards: [
+      'Regulation (EU) 2021/664',
+      'Regulation (EU) 2021/665',
+      'Regulation (EU) 2019/947',
+      'ASTM F3411 Remote ID',
+      'ASTM F3548 strategic coordination',
+      'EUROCAE ED-318',
+      'EUROCAE ED-269',
+    ],
+    standardsCta: 'Standards and open source',
   },
-  platform: {
-    title: 'Platform',
+  how: {
+    title: 'How it works',
     lead:
-      'chikox follows the role split of the EU U-space regulation: an authority that oversees, an air navigation service provider that reconfigures airspace, a single common information service that publishes, and service providers that serve operators. Each role is its own system, with its own database and its own failure domain.',
-    architectureTitle: 'Architecture',
+      'Follow one drone operator, a courier company, from its registration to a monitored delivery flight. Then see what every system does when the airspace changes in the middle of the day.',
+    flowTitle: 'What flows between the systems',
+    flowLead:
+      'Four systems and the sensors exchange a small number of well-defined flows. Each arrow is a standard format or a documented interface.',
     architecture: {
       label:
-        'Architecture: Remote ID receivers report to Authority; an ADS-B receiver feeds ANSP; Authority and ANSP publish through CISP; CISP serves signed publications to USSP; ANSP sends manned traffic to Authority and USSP; USSP provides network identification and records to Authority; operators exchange flight plans, telemetry, authorisations and alerts with USSP.',
+        'Data flow: Remote ID receivers report to Authority; ADS-B receivers feed ANSP; Authority and ANSP publish through CISP; CISP delivers signed publications to USSP; ANSP sends manned traffic to Authority and USSP; USSP provides network Remote ID and flight records to Authority; operators exchange flight intents, telemetry, decisions and alerts with USSP.',
       boxes: {
-        authority: { title: 'Authority', lines: ['registry, zones,', 'violations, audit'] },
+        authority: { title: 'Authority', lines: ['registry, certificates,', 'oversight, audit'] },
         cisp: { title: 'CISP', lines: ['signed common', 'information'] },
-        ussp: { title: 'USSP', lines: ['operators, flights,', 'traffic, alerts'] },
+        ussp: { title: 'USSP', lines: ['intents, traffic,', 'alerts'] },
         ansp: { title: 'ANSP', lines: ['restrictions,', 'manned traffic'] },
-        ridRx: { title: 'Remote ID receivers', lines: ['Bluetooth, Wi-Fi'] },
-        adsbRx: { title: 'ADS-B receiver', lines: ['1090 MHz'] },
-        operators: { title: 'Operators', lines: ['and remote pilots'] },
+        ridRx: { title: 'Remote ID receivers', lines: ['direct broadcast'] },
+        adsbRx: { title: 'ADS-B receivers', lines: ['manned aircraft'] },
+        operators: { title: 'Operators', lines: ['portal and API'] },
       },
       radio: {
         drones: 'drones broadcasting Remote ID',
@@ -158,85 +230,171 @@ export const en: Dict = {
       },
       edges: {
         observations: 'signed reports',
-        tunnel: 'encrypted tunnel',
-        zones: 'zones, airspace',
+        surveillance: 'surveillance feed',
+        zones: 'zones, airspace, USSP list',
         restrictions: 'restrictions',
         publications: 'signed publications',
-        netId: 'network identification, records',
+        netId: 'network Remote ID, flight records',
         manned: 'manned traffic',
-        operatorsUp: 'plans, telemetry',
-        operatorsDown: 'authorisations, alerts',
+        operatorsUp: 'intents, telemetry',
+        operatorsDown: 'decisions, alerts',
       },
-      footnote: 'No arrow points at an aircraft: nothing flows towards one.',
-      flowsTitle: 'The flows in the diagram',
+      footnote: 'No arrow points at an aircraft. The platform receives from aircraft and informs people.',
+      flowsTitle: 'The flows, one by one',
       flows: [
         'Remote ID receivers send signed observation reports to Authority.',
-        'An ADS-B receiver feeds ANSP over an encrypted tunnel.',
-        'Authority publishes geographical zones, U-space airspace and the USSP list through CISP.',
+        'ADS-B receivers feed ANSP, which turns them into one manned traffic picture.',
+        'Authority publishes geo-zones, U-space airspace and the list of certified USSPs through CISP.',
         'ANSP publishes dynamic restrictions through CISP.',
-        'CISP serves signed publications to every USSP and subscriber.',
-        'ANSP streams the manned traffic picture to USSPs and to Authority.',
-        'USSPs provide network identification and flight records to Authority.',
-        'Operators send flight plans and telemetry to their USSP and receive authorisations and alerts.',
+        'CISP delivers signed, versioned publications to every USSP and subscriber.',
+        'ANSP streams manned traffic to USSPs and to Authority.',
+        'USSPs provide network Remote ID and flight records to Authority.',
+        'Operators send flight intents and telemetry to their USSP and receive decisions, traffic information and alerts.',
+        'USSPs and ANSP coordinate flight intents and restrictions through a shared discovery and synchronisation service (DSS).',
       ],
     },
-    doesTitle: 'What the platform does',
-    does: [
-      'Keeps the registry of UAS operators, drones and remote pilots, and answers registration checks.',
-      'Defines geographical zones and U-space airspace and publishes them in the EUROCAE ED-318 format.',
-      'Activates time-bounded restrictions inside U-space airspace and delivers them to every service provider.',
-      'Builds an airspace picture from direct Remote ID, network identification and manned traffic, with the source and trust of each track shown.',
-      'Detects violations from its own evidence: height limit, zone incursion, unregistered aircraft, identification mismatch and, inside designated U-space airspace, flight without authorisation.',
-      'Authorises flights with strategic deconfliction and monitors their conformance.',
-      'Records incidents with sealed evidence, keeps occurrence reports apart from enforcement, and logs every oversight act.',
+    journeyTitle: 'One operator, one flight',
+    journeyLead:
+      'A courier company flies parcels across a city with a small fleet. This is what it does, and what the platform does for it.',
+    steps: [
+      {
+        system: 'authority',
+        title: 'Register with the authority',
+        body: 'A registrar enters the company as a UAS operator, together with its drones and its remote pilots. The operator receives a registration number with a secret part that only it knows.',
+        points: [
+          'One registry for operators, drones and remote pilots, each with a status and a validity period.',
+          'Personal data is encrypted; reading it requires a stated purpose and is recorded.',
+        ],
+      },
+      {
+        system: 'ussp',
+        title: 'Join a USSP',
+        body: 'In the USSP portal the company gives its full registration number. The authority confirms it, a confirmation link goes to the contact address held in the registry, and the first administrator sets up two-step sign-in.',
+        points: [
+          'The USSP learns whether the registration is valid, not the registry’s personal data.',
+          'The administrator adds colleagues as administrators, remote pilots or viewers.',
+        ],
+      },
+      {
+        system: 'ussp',
+        title: 'Connect the fleet software',
+        body: 'The administrator creates a machine client for the dispatch system. It signs in with its own credentials and is bound to the serial numbers of the drones it speaks for.',
+        points: [
+          'Each client gets only the scopes it needs: intents, telemetry, traffic, geo-awareness.',
+          'The secret is shown once and can be rotated with an overlap, so the fleet keeps working.',
+        ],
+      },
+      {
+        system: 'ussp',
+        title: 'File a flight intent',
+        body: 'For each delivery the dispatcher, or the fleet software, files an operational intent: the aircraft, the area, the lowest and highest altitude and the time window.',
+        points: [
+          'The area is drawn on the map or sent as coordinates through the API.',
+          'Geo-awareness shows the zones and restrictions that apply before anything is filed.',
+        ],
+      },
+      {
+        system: 'ussp',
+        title: 'Get a decision',
+        body: 'The USSP checks the request against the registry, geo-zones, U-space airspace requirements, active and planned restrictions and the intents of other operators, including those served by other USSPs.',
+        points: [
+          'Authorised intents carry an authorisation number; rejected ones list every conflict.',
+          'Weather and airspace requirements are attached as conditions.',
+          'Each decision records the versions of the airspace data it was made on.',
+        ],
+      },
+      {
+        system: 'ussp',
+        title: 'Fly with traffic information and alerts',
+        body: 'When the flight starts the operator activates the intent and the drone’s telemetry flows to the USSP. From then on the USSP compares the flight with what was authorised.',
+        points: [
+          'Traffic information shows manned and unmanned aircraft nearby, each with its source and its age.',
+          'Alerts cover converging aircraft, leaving the authorised volume, zone incursion, lost link and a restriction that becomes active.',
+          'A critical alert that nobody acknowledges escalates to the USSP supervisor.',
+        ],
+      },
+      {
+        system: 'authority',
+        title: 'Stay visible to oversight',
+        body: 'The flight is identified to the authority in two ways: through the USSP’s network Remote ID and through the receivers that hear the drone’s own broadcast. Each track is checked against the registry.',
+        points: [
+          'The inspector’s live picture shows who is flying, how the aircraft was identified and how old each position is.',
+          'Flight records are kept by the USSP and provided to the authority.',
+        ],
+      },
     ],
-    doesNotTitle: 'What it deliberately does not do',
-    doesNotLead:
-      'These are design boundaries, not missing features. Each one is enforced by the structure of the systems, not only by policy.',
-    doesNot: [
-      'It never commands, configures or geofences an aircraft. No service has a send path towards a vehicle.',
-      'Sensors never transmit. Remote ID and ADS-B receivers only listen.',
-      'The oversight system does not alert pilots in real time or authorise flights; those are service-provider roles.',
-      'The ANSP interface is not an air traffic management system: no clearances, no separation, no alerts to operators.',
-      'The common information service does not author airspace information, hold operator or flight data, or judge a flight.',
-      'Occurrence reports are never turned into violations or used against the people who report them.',
+    changeTitle: 'When the airspace changes',
+    changeLead:
+      'At noon a search and rescue operation needs the airspace over part of the city. The watch supervisor at the air navigation service provider declares the restriction once.',
+    change: {
+      label:
+        'A temporary restriction: declared in ANSP, published by CISP, applied by every USSP, shown to operators and to the authority',
+      steps: [
+        { title: 'ANSP', lines: ['supervisor declares', 'the restriction'] },
+        { title: 'CISP', lines: ['validates, versions,', 'signs, notifies'] },
+        { title: 'USSP', lines: ['re-checks every', 'intent'] },
+        { title: 'Operators', lines: ['decision updated,', 'alert raised'] },
+      ],
+      links: [['signed'], ['change notice'], ['decision, alert']],
+    },
+    changeSteps: [
+      'The supervisor draws the volume, sets the time window and gives the reason. The restriction can later be extended, ended early or cancelled, each time with a reason.',
+      'ANSP delivers it to CISP and, as a constraint, to the discovery service that USSPs coordinate through. The console shows the delivery state for each destination.',
+      'CISP validates the publication, stores it as a new version, signs it and notifies every subscriber.',
+      'Each USSP checks all its intents again. An accepted intent that now conflicts is withdrawn, and the operator of a flight in the air receives a critical alert with the reason.',
+      'The authority’s picture and the public map show the restriction once it is published.',
+      'While CISP cannot be reached, ANSP delivers the signed restriction to USSPs and the authority directly.',
     ],
-    sharedTitle: 'Shared foundations',
+    degradedTitle: 'When a source goes quiet',
+    degraded:
+      'Every system names the inputs it depends on and shows their state: live, stale since a given time, unreachable, or switched off by a named person with a reason. Decisions are granted only on current airspace data, and a missing source is always shown as missing.',
+  },
+  platform: {
+    title: 'The four systems',
+    lead:
+      'chikox follows the roles of the EU U-space regulation. An authority oversees, an air navigation service provider reconfigures airspace, a common information service publishes, and service providers serve operators. Each role is a system of its own, with its own data and its own console.',
+    systemsTitle: 'One system per role',
+    sensorsCard: {
+      title: 'Sensors and Remote ID',
+      body: 'Remote ID receivers hear what drones broadcast and report it, signed, to the authority. Network Remote ID arrives through every USSP. Together they show who is in the air.',
+    },
+    sharedTitle: 'What the systems share',
     shared: [
       {
-        title: 'One judgement library',
-        body: 'Every safety judgement — decoding Remote ID, geodesy and terrain, zone applicability, identification, proximity and alerting — lives once in a shared Go library. Each system pins a released version, and the behaviour is fixed by language-neutral test vectors.',
+        title: 'One set of rules',
+        body: 'Decoding Remote ID, geometry and terrain, zone applicability, identification and proximity are implemented once, in a shared open-source library. Every system gives the same answer to the same question.',
       },
       {
         title: 'One interface kit',
-        body: 'Consoles and portals are built on one UI kit with map layers for zones, tracks, alerts and receivers, accessible tables and forms, and two languages, ka and en, throughout. They render; they decide nothing.',
+        body: 'All consoles and portals are built on one open-source kit: the same map symbols, legends, tables and forms, in two languages and in light and dark themes.',
       },
       {
         title: 'Separate failure domains',
-        body: 'Each system runs its own processes and databases. A slow service on one side does not stall ingest on another, and a missing source is shown as silent rather than as empty sky.',
+        body: 'Each system runs its own services and databases. A slow service on one side does not stall another, and a missing source is shown as missing.',
       },
       {
-        title: 'Tested against simulation',
-        body: 'A separate lab runs every system from its images against simulated aircraft, operators, receivers, manned traffic and a second service provider, and runs the conformance and load tests.',
+        title: 'One identity for machines',
+        body: 'Systems authenticate each other with mutual TLS and short-lived signed tokens from one issuer, and they sign what they publish.',
       },
     ],
     deliveryTitle: 'How it is delivered',
+    deliveryLead: 'The platform is installed for the organisation that holds each role and is operated by its own staff.',
     delivery: [
       {
         title: 'Runs on your infrastructure',
         body: 'Each system is delivered as signed container images with a software bill of materials, and is installed and updated from documented runbooks. Data stays in your own databases.',
       },
       {
-        title: 'Bring your own receivers',
-        body: 'The platform does not tie you to one device. Remote ID receivers report through a documented, authenticated contract, and manned traffic comes from a standard ADS-B decoder.',
+        title: 'Works with your receivers',
+        body: 'Remote ID receivers report through a documented, authenticated interface, and manned traffic comes from standard ADS-B decoders.',
       },
       {
         title: 'Documented interfaces',
-        body: 'Every system has an OpenAPI 3.1 contract, and the exchanges between systems follow ASTM and EUROCAE formats. The interface documentation is available on request.',
+        body: 'Every system has an OpenAPI 3.1 description, and the exchanges between systems follow ASTM and EUROCAE formats. Interface documentation is available on request.',
       },
       {
-        title: 'See it running',
-        body: 'The whole platform can be demonstrated end to end against simulated aircraft, operators, receivers and manned traffic, before any hardware is installed.',
+        title: 'Open to other providers',
+        body: 'A USSP built by someone else connects through the same interfaces as ours: the common information service, the discovery service, the registry check and the manned traffic feed.',
       },
     ],
   },
@@ -244,313 +402,464 @@ export const en: Dict = {
     authority: {
       name: 'Authority',
       role: 'Oversight system',
-      card: 'Registry, geographical zones, the authority’s own airspace picture, violations, incidents and the audit log.',
+      card: 'The registry, certificates and the public register, the authority’s own live picture of the airspace, violations, incidents and the audit log.',
       lead:
-        'The system for the competent-authority role in U-space. It keeps the registry, defines zones and U-space airspace, certifies providers, and builds its own picture of the airspace from receivers it operates. It observes and records.',
-      does: [
-        'Registry of UAS operators, drones and remote pilots, with registration numbers and status; personal data is encrypted at the application layer, and validity checks answer with status only.',
-        'Geographical zones and U-space airspace designations, authored and versioned in ED-318 (ED-269 import supported) and published through the CISP.',
-        'Certificates of USSPs and of the CISP, and the public register of certified providers.',
-        'Its own airspace picture: direct Remote ID from its receivers, an ASTM F3411 Display Provider view of every USSP’s network identification, and manned traffic.',
-        'Violations from its own evidence: above the height limit, zone incursion, unregistered aircraft, identification mismatch and, inside designated U-space airspace, flight without authorisation.',
-        'Incidents with evidence packs sealed by a SHA-256 hash, and recorded traffic history queried by time.',
-        'Occurrence reports under Regulation (EU) 376/2014, kept separate from enforcement.',
-        'An append-only audit log of every oversight view, export and change.',
-        'The ecosystem token issuer: OAuth2 with signed, short-lived tokens and a published key set.',
+        'The system for the competent authority. It keeps the registry, certifies service providers, defines geo-zones and U-space airspace, and builds its own picture of the airspace from Remote ID receivers and from every USSP. It observes and records.',
+      users: [
+        'Registrars, who keep operators, drones and remote pilots',
+        'Inspectors, who watch the live picture and review violations',
+        'Incident officers, who handle incidents and occurrence reports',
+        'Administrators, who manage accounts, sources and the audit log',
       ],
-      doesNot: [
-        'Command, configure or geofence an aircraft.',
-        'Alert remote pilots in real time, separate traffic or give resolution advice.',
-        'Authorise individual flights; that is the USSP’s service.',
-        'Turn an occurrence report into a violation or use it against the reporter.',
+      capabilities: [
+        {
+          title: 'Registry',
+          body: 'UAS operators, drones and remote pilots with registration numbers, status and validity. Service providers and the public can check whether a registration is valid; the answer is the status and nothing else.',
+        },
+        {
+          title: 'Certificates and the public register',
+          body: 'Certificates of USSPs and of the common information service are issued, limited, suspended, revoked and reinstated. The list of certified providers is published and is open to the public.',
+        },
+        {
+          title: 'Geo-zones and U-space airspace',
+          body: 'Zones are drawn in a map editor or imported, versioned, approved and published in the ED-318 format through the CISP. ED-269 data is imported as well.',
+        },
+        {
+          title: 'Live oversight picture',
+          body: 'Direct Remote ID from the authority’s receivers, network Remote ID from every USSP and manned traffic from the ANSP on one map. Each track shows its source, its age and its identification status.',
+        },
+        {
+          title: 'Violations',
+          body: 'Detected from the authority’s own evidence: flight above the height limit, zone incursion, an unregistered aircraft in a restricted zone, identification mismatch, and flight in U-space airspace without an authorisation.',
+        },
+        {
+          title: 'Incidents and evidence',
+          body: 'An incident gathers notices, observations and notes. Its evidence pack is sealed with a SHA-256 hash and a signature, and can be verified at any later date.',
+        },
+        {
+          title: 'Occurrence reports',
+          body: 'Safety reports under Regulation (EU) 376/2014 are kept apart from enforcement. The reporter’s identity is visible only to the officer who handles the report.',
+        },
+        {
+          title: 'Audit',
+          body: 'Every change, export and read of personal data is written to an append-only, hash-chained log. Sensitive reads require a stated purpose.',
+        },
+        {
+          title: 'Law-enforcement access',
+          body: 'A separate access for law enforcement answers who was flying in a given place at a given time. Every query carries a purpose and a case reference and is audited.',
+        },
       ],
+      boundary:
+        'Authority oversees. Authorising individual flights and alerting pilots during a flight are services of the USSP, and nothing in Authority reaches an aircraft.',
       interfaces: [
-        'Documented national API (OpenAPI 3.1)',
-        'ASTM F3411 Display Provider',
-        'EUROCAE ED-318 and ED-269 geographical zones',
-        'Signed Remote ID observation reports from receivers',
-        'Regulation (EU) 2019/947 registration, 2021/664 oversight, 376/2014 occurrence reporting',
+        'Regulation (EU) 2019/947 registration; 2021/664 oversight and certification; 376/2014 occurrence reporting',
+        'ASTM F3411 Network Remote ID, in the display provider role',
+        'EUROCAE ED-318 and ED-269 geo-zone data',
+        'Signed observation reports from Remote ID receivers',
+        'OAuth 2.0 token issuer for the systems, with a published key set',
+        'Documented API (OpenAPI 3.1)',
       ],
       worksWith: [
-        { system: 'cisp', text: 'publishes zones, U-space airspace and the USSP list' },
-        { system: 'ussp', text: 'receives network identification, records and registration checks' },
-        { system: 'ansp', text: 'receives the manned traffic picture' },
-      ],
-    },
-    ansp: {
-      name: 'ANSP',
-      role: 'Air navigation service provider interface',
-      card: 'Dynamic restrictions inside U-space airspace, the manned traffic picture, and coordination with service providers.',
-      lead:
-        'The U-space interface of an air navigation service provider. It reconfigures U-space airspace for a limited time, brings manned traffic into U-space, and receives coordination notices from service providers. It is an interface, not an air traffic management system.',
-      does: [
-        'Dynamic airspace reconfiguration: plan, activate, extend, end and cancel time-bounded restrictions inside designated U-space airspace.',
-        'Delivers each restriction to the CISP and, as ASTM F3548 constraints, to the discovery service, through one idempotent outbox with a delivery record per attempt.',
-        'A direct, degraded delivery path that is used only while the CISP cannot be reached.',
-        'The manned traffic feed: surveillance sources such as an ADS-B receiver are normalised and streamed to USSPs and to the authority.',
-        'A coordination inbox for flight intents and non-conformance notices from USSPs, acknowledged by the watch supervisor.',
-      ],
-      doesNot: [
-        'Issue clearances or separate traffic.',
-        'Send alerts to drone operators; that is the USSP’s service.',
-        'Serve the public map or the common information feed; that is the CISP’s role.',
-        'Reach an aircraft in any way.',
-      ],
-      interfaces: [
-        'Regulation (EU) 2021/664 and 2021/665 (ATS.OR.127, ATS.TR.237)',
-        'ASTM F3548 constraints',
-        'EUROCAE ED-318 restriction features',
-        'Documented national API (OpenAPI 3.1)',
-        'Mutual TLS for streams and publishing',
-      ],
-      worksWith: [
-        { system: 'cisp', text: 'publishes dynamic restrictions' },
-        { system: 'ussp', text: 'streams manned traffic; receives intents and non-conformance notices' },
-        { system: 'authority', text: 'streams manned traffic' },
+        { system: 'cisp', text: 'publishes geo-zones, U-space airspace and the list of certified USSPs' },
+        { system: 'ussp', text: 'receives network Remote ID, flight records and occurrence reports; answers registration checks' },
+        { system: 'ansp', text: 'receives manned traffic; sends restriction requests' },
       ],
     },
     cisp: {
       name: 'CISP',
-      role: 'Common Information Service Provider',
-      card: 'The single source of common information: validates, versions, signs and serves zones, airspace and restrictions.',
+      role: 'Common information service',
+      card: 'The single source of common information: validates, versions, signs and delivers geo-zones, U-space airspace, restrictions and the list of certified USSPs.',
       lead:
-        'The common information service of the U-space model. It validates, versions, signs, stores and serves the information the authority and the ANSP publish, and notifies every subscriber when it changes. It publishes; it never authors.',
-      does: [
-        'Carries ED-318 geographical zones, U-space airspace volumes with their requirements and adjacency, dynamic restrictions, the list of USSPs and their terms, and the publication history of all of them.',
-        'Validates every publication before accepting it and keeps every version.',
-        'Signs what it serves; signing keys rotate with an overlap period in the published key set, and publishers’ own signatures travel with the data so provenance survives.',
-        'Serves a pull API with version deltas, a change stream, signed webhooks, a public read subset and a public zone map, in two languages (ka and en).',
-        'Records an audit trail of publications and administrative actions.',
+        'The common information service of the U-space model. It takes what the authority and the air navigation service provider publish, validates it, keeps every version, signs it and delivers it to every subscriber when it changes. It publishes; it does not author.',
+      users: [
+        'Service operators, who watch publications, publishers and deliveries',
+        'USSPs and other subscribers, through the API',
+        'The public, through the map of zones and the list of certified USSPs',
       ],
-      doesNot: [
-        'Author or edit airspace information.',
-        'Hold operator or flight data.',
-        'Judge a flight.',
-        'Command an aircraft.',
+      capabilities: [
+        {
+          title: 'Four datasets',
+          body: 'Geo-zones in ED-318, U-space airspace with its requirements, dynamic restrictions, and the list of certified USSPs with their services and terms.',
+        },
+        {
+          title: 'Validated and versioned',
+          body: 'A publication is accepted or refused as a whole, with every problem named. Every version is kept, and the console shows what changed between two versions.',
+        },
+        {
+          title: 'Signed, with provenance',
+          body: 'Every version is signed by the CISP and carries the publisher’s own signature, so a subscriber can verify where the data came from. Signing keys rotate with an overlap period.',
+        },
+        {
+          title: 'Three ways to receive',
+          body: 'Subscribers pull with version deltas, follow a live change stream or receive signed webhooks. They can ask what applies at a given instant.',
+        },
+        {
+          title: 'Subscriptions and deliveries',
+          body: 'Each subscription shows its deliveries, attempts and results. Failed deliveries are retried automatically and can be retried by hand.',
+        },
+        {
+          title: 'Public map',
+          body: 'Anyone can see the zones and restrictions in force now, or at a chosen moment, on a public map in two languages, with the list of certified USSPs beside it.',
+        },
+        {
+          title: 'Freshness shown',
+          body: 'If a publisher goes quiet, the console, the data stream and the public map say so, with the time since when.',
+        },
+        {
+          title: 'Audit',
+          body: 'Publications and administrative acts are written to a hash-chained log that can be exported and verified.',
+        },
       ],
+      boundary:
+        'CISP carries airspace information; it does not write or edit it, it holds no operator or flight data, and it judges no flight.',
       interfaces: [
-        'Regulation (EU) 2021/664 Art. 5 (common information services)',
-        'EUROCAE ED-318',
+        'Regulation (EU) 2021/664, Article 5 (common information services)',
+        'EUROCAE ED-318, with ED-269 import and export',
         'Documented API (OpenAPI 3.1) with ETag and version deltas',
-        'Signed webhooks (JWS) with a published key set',
-        'Authenticated publishers: mutual TLS or signed requests',
+        'Signed webhooks and a published key set',
+        'Publishers authenticated by token and by a signature over each publication',
       ],
       worksWith: [
-        { system: 'authority', text: 'publisher of zones, U-space airspace and the USSP list' },
+        { system: 'authority', text: 'publisher of geo-zones, U-space airspace and the list of certified USSPs' },
         { system: 'ansp', text: 'publisher of dynamic restrictions' },
-        { system: 'ussp', text: 'subscriber, like any third-party USSP' },
+        { system: 'ussp', text: 'subscriber, on the same terms as any other USSP' },
       ],
     },
     ussp: {
       name: 'USSP',
-      role: 'U-space Service Provider',
-      card: 'Operator portal, network identification, flight authorisation, conformance monitoring and traffic information.',
+      role: 'U-space service provider',
+      card: 'The operator portal and API for flight intents, traffic information, alerts, geo-awareness and weather, and the console of the supervisor on duty.',
       lead:
-        'A reference U-space service provider. It serves drone operators and the ecosystem through standard interfaces, and it is one of possibly many: a third party can build its own USSP against the same documented contracts. It informs; it does not resolve.',
-      does: [
-        'Operator portal and accounts, with machine clients for operators’ own software.',
-        'Network identification as an ASTM F3411 Network Remote ID service provider.',
-        'Flight authorisation with strategic deconfliction, through ASTM F3548 operational intents.',
-        'Conformance monitoring: alerts to the operator and to nearby operators, notices to peer providers and to the ANSP.',
-        'Traffic information: manned and unmanned traffic with trust class and age, and proximity alerts.',
-        'Geo-awareness from the CISP’s ED-318 publication, cached and versioned.',
-        'Flight records and occurrence reports to the authority; weather from a configured source, where required.',
+        'The system of a U-space service provider. Operators use its portal and its API to plan and fly; its supervisors use the console to watch flights, alerts and the health of every input. It informs operators; the remote pilot stays in command.',
+      users: [
+        'Drone operators and remote pilots, in the portal',
+        'Operators’ fleet and ground-station software, through machine clients',
+        'USSP supervisors, in the console',
+        'USSP administrators, who set policy and manage accounts',
       ],
-      doesNot: [
-        'Command an aircraft.',
-        'Resolve conflicts on the operator’s behalf; it informs and alerts.',
-        'Assume it is the only USSP: every interface is a standard or a published contract.',
+      capabilities: [
+        {
+          title: 'Operator accounts',
+          body: 'An operator joins with its registration number, verified with the authority. Administrators, remote pilots and viewers each have their own sign-in.',
+        },
+        {
+          title: 'Machine clients',
+          body: 'Fleet software connects with its own credentials, limited to the scopes it needs and bound to the serial numbers of its drones.',
+        },
+        {
+          title: 'Flight intents with a decision',
+          body: 'Each intent is checked against the registry, geo-zones, U-space airspace, restrictions and other intents, and is authorised or rejected with every reason named.',
+        },
+        {
+          title: 'Strategic coordination',
+          body: 'Intents are coordinated with other USSPs through the shared discovery service, following ASTM F3548, so each provider knows the others’ intents before it decides.',
+        },
+        {
+          title: 'Conformance monitoring',
+          body: 'Telemetry is compared with the authorised intent. Leaving the volume, a lost link or entering a zone raises an alert to the operator and notifies nearby operators, other USSPs and the ANSP.',
+        },
+        {
+          title: 'Traffic information',
+          body: 'Manned traffic from the ANSP and unmanned traffic from other providers, each with its source, trust class and age. Converging aircraft raise a proximity alert.',
+        },
+        {
+          title: 'Geo-awareness',
+          body: 'Zones, U-space airspace and restrictions from the CISP, always with the version in use. When they change, every intent is checked again.',
+        },
+        {
+          title: 'Weather',
+          body: 'Aerodrome observations and forecasts (METAR, SPECI, TAF) for the configured stations, with their age.',
+        },
+        {
+          title: 'Network Remote ID',
+          body: 'Active flights are served as network Remote ID under ASTM F3411, so the authority and other providers can identify them.',
+        },
+        {
+          title: 'Supervisor console',
+          body: 'Alerts with escalation, flights, emergency cases with a checklist, the health of every input, and versioned policy with its history.',
+        },
+        {
+          title: 'Records and reports',
+          body: 'Flight records with every decision, alert and conformance change are kept and provided to the authority, and occurrence reports are sent to it.',
+        },
       ],
+      boundary:
+        'USSP informs and alerts. It does not resolve a conflict on the pilot’s behalf and it sends nothing to an aircraft. It is one of possibly many: every interface it uses is a standard or a documented one.',
       interfaces: [
-        'Regulation (EU) 2021/664 Art. 7–13 and 15',
-        'ASTM F3411 Network Remote ID',
+        'Regulation (EU) 2021/664, Articles 7 to 13 and 15',
+        'ASTM F3411 Network Remote ID, in the service provider role',
         'ASTM F3548 strategic coordination and conformance',
         'EUROCAE ED-318 geo-awareness',
-        'Documented operator API (OpenAPI 3.1)',
+        'Documented operator API (OpenAPI 3.1), OAuth 2.0 client credentials',
+        'Telemetry over WebSocket or HTTP',
       ],
       worksWith: [
-        { system: 'cisp', text: 'subscribes to zones, airspace and restrictions' },
-        { system: 'ansp', text: 'receives manned traffic; sends intents and non-conformance notices' },
-        { system: 'authority', text: 'provides network identification and records; checks registrations' },
+        { system: 'cisp', text: 'subscribes to geo-zones, U-space airspace and restrictions' },
+        { system: 'ansp', text: 'receives manned traffic; sends flight intents and conformance notices' },
+        { system: 'authority', text: 'provides network Remote ID, flight records and occurrence reports; checks registrations' },
+      ],
+    },
+    ansp: {
+      name: 'ANSP',
+      role: 'Air navigation service provider',
+      card: 'Manned traffic from surveillance, temporary restrictions declared once and published everywhere, and coordination with drone traffic.',
+      lead:
+        'The U-space system of an air navigation service provider. It brings manned traffic into U-space, lets the watch supervisor reconfigure U-space airspace for a limited time, and receives coordination notices from service providers.',
+      users: [
+        'Watch supervisors, who declare restrictions and acknowledge notices',
+        'Technical staff, who look after the surveillance feeds',
+        'Administrators, who manage users, policy and the audit log',
+      ],
+      capabilities: [
+        {
+          title: 'Manned traffic',
+          body: 'ADS-B surveillance feeds are normalised into one manned traffic picture and streamed to USSPs and to the authority. Each feed has its own adapter and its own switch.',
+        },
+        {
+          title: 'Temporary restrictions',
+          body: 'Plan, activate, extend, end or cancel a time-bounded restriction inside U-space airspace. Every act asks for a reason and says what will be sent to whom.',
+        },
+        {
+          title: 'Declared once, published everywhere',
+          body: 'A restriction goes to the CISP, signed, and to the discovery service as an ASTM F3548 constraint. The console shows the delivery state for each destination and raises an alarm if one fails.',
+        },
+        {
+          title: 'A direct path',
+          body: 'While the CISP cannot be reached, the signed restriction is delivered directly to USSPs and to the authority.',
+        },
+        {
+          title: 'Restriction requests',
+          body: 'Requests from the authority arrive in the console; the supervisor accepts or declines each one.',
+        },
+        {
+          title: 'Coordination inbox',
+          body: 'Flight intents in controlled U-space airspace and conformance notices from USSPs arrive in one inbox. Notices left unacknowledged escalate.',
+        },
+        {
+          title: 'Feed health',
+          body: 'Each surveillance adapter shows whether it is running, silent since a given time, or switched off, by whom and why. Aircraft from a stopped source are marked stale, not dropped.',
+        },
+        {
+          title: 'Audit and occurrence reports',
+          body: 'Every act is written to a hash-chained audit log. Occurrences are reported to the authority from the console.',
+        },
+      ],
+      boundary:
+        'ANSP is the U-space side of air navigation services. Clearances and separation stay with air traffic control, alerts to drone operators come from their USSP, and nothing here reaches an aircraft.',
+      interfaces: [
+        'Regulations (EU) 2021/664 and 2021/665',
+        'ASTM F3548 constraints',
+        'EUROCAE ED-318 restriction data',
+        'ADS-B input from standard decoders',
+        'Documented API (OpenAPI 3.1); mutual TLS between systems',
+      ],
+      worksWith: [
+        { system: 'cisp', text: 'publishes dynamic restrictions' },
+        { system: 'ussp', text: 'streams manned traffic; receives flight intents and conformance notices' },
+        { system: 'authority', text: 'streams manned traffic; receives restriction requests; files occurrence reports' },
       ],
     },
   },
   sensors: {
-    title: 'Sensors',
+    title: 'Sensors and Remote ID',
     lead:
-      'The platform does not depend on what operators choose to share. It listens: Remote ID receivers hear drones, ADS-B receivers hear manned aircraft, and each report reaches the platform over an authenticated link.',
-    receiveOnlyTitle: 'Receive-only, by construction',
-    receiveOnly:
-      'A sensor has no transmit path to an aircraft. It listens, timestamps what it heard and reports it. A broadcast cannot be authenticated, but the receiver can be, and is.',
-    receivesTitle: 'What it receives',
-    rid: {
-      title: 'Remote ID receivers',
-      body: 'Remote ID receivers hear the direct Remote ID that drones broadcast over Bluetooth and Wi-Fi under ASTM F3411 and ASD-STAN prEN 4709-002. A receiver decodes nothing itself: it forwards each frame exactly as received, and decoding is done once, centrally. Any receiver that implements the documented receiver contract can report.',
-      receives: [
-        'Identification: serial number, operator registration and the broadcast type',
-        'Position, altitude, speed and heading of the drone',
-        'Signal strength and the receiver’s own reception time',
-      ],
-      path: {
-        label: 'Remote ID path: drone broadcast, receiver, signed report to Authority',
-        steps: [
-          { title: 'Drone', lines: ['Bluetooth or Wi-Fi', 'broadcast'] },
-          { title: 'Receiver', lines: ['listens, timestamps,', 'signs each batch'] },
-          { title: 'Authority', lines: ['verifies, decodes,', 'identifies'] },
+      'Oversight should not depend on what an operator chooses to share. chikox identifies drones in two independent ways and shows, for every track, where the information came from and how far it can be trusted.',
+    kinds: [
+      {
+        title: 'Direct Remote ID',
+        body: 'Drones broadcast their identity and position over Bluetooth and Wi-Fi, as ASTM F3411 describes. Receivers on the ground hear the broadcast and report it to the authority.',
+        items: [
+          'Serial number and operator registration, as broadcast',
+          'Position, height, speed and heading of the drone',
+          'Signal strength and the receiver’s own time of reception',
         ],
-        links: [['radio, one way'], ['signed HTTPS']],
       },
-      connectTitle: 'How a receiver connects',
-      connect: [
-        'It is registered with its mounted position and receives its own credentials once; they cannot be read back, only rotated.',
-        'Every report carries the receiver’s key and a signature over the exact bytes sent.',
-        'Reports far from the platform’s clock, or repeating an earlier request, are refused.',
-        'After an outage a receiver can replay what it heard: the platform accepts the backlog with the original reception times.',
-        'Credentials rotate with a grace period, or are revoked at once if a receiver is lost; a receiver that reports from away from its mounted position is recorded.',
-      ],
-    },
-    adsb: {
-      title: 'ADS-B receivers',
-      body: 'An ADS-B receiver hears manned aircraft on 1090 MHz: a software-defined radio (RTL-SDR) with a decoder such as readsb on a small computer. Its output feeds the ANSP, which normalises it into the manned traffic picture for USSPs and the authority.',
-      receives: [
-        'Aircraft address and call sign',
-        'Position, barometric and geometric altitude',
-        'Ground speed, track and vertical rate',
-      ],
-      path: {
-        label: 'ADS-B path: manned aircraft, receiver, encrypted tunnel to ANSP',
-        steps: [
-          { title: 'Aircraft', lines: ['1090 MHz', 'broadcast'] },
-          { title: 'Receiver', lines: ['RTL-SDR and', 'decoder'] },
-          { title: 'ANSP', lines: ['normalises the', 'manned picture'] },
+      {
+        title: 'Network Remote ID',
+        body: 'Each USSP serves the identity and position of the flights it supports over the network. The authority finds the providers for an area through the discovery service and asks each of them.',
+        items: [
+          'Works wherever the operator’s telemetry reaches the USSP',
+          'Covers flights out of range of any receiver',
+          'Labelled as reported by a provider, so it is not mistaken for an observation',
         ],
-        links: [['radio, one way'], ['encrypted tunnel']],
       },
-      connectTitle: 'How a receiver connects',
-      connect: [
-        'The receiver reaches the platform only through an encrypted point-to-point tunnel; nothing else of it is exposed.',
-        'Its clock must be synchronised: a position timed ahead of the platform’s clock is not trusted; it is re-timed on arrival and counted.',
-        'One adapter per feed: each surveillance source has its own process and its own switch.',
+    ],
+    pathTitle: 'From broadcast to picture',
+    pathLead:
+      'A broadcast cannot be authenticated, but the receiver that heard it can be. Receivers only listen; they forward each frame as received and the platform decodes it in one place.',
+    path: {
+      label: 'Direct Remote ID: the drone broadcasts, the receiver sends a signed report, Authority verifies, decodes and identifies',
+      steps: [
+        { title: 'Drone', lines: ['Bluetooth or Wi-Fi', 'broadcast'] },
+        { title: 'Receiver', lines: ['listens, timestamps,', 'signs each report'] },
+        { title: 'Authority', lines: ['verifies, decodes,', 'checks the registry'] },
+        { title: 'Live picture', lines: ['track with source,', 'age and status'] },
       ],
+      links: [['radio, one way'], ['signed report'], []],
     },
-    relay: {
-      title: 'Operator telemetry (optional)',
-      body: 'Cooperative operators can also share their own telemetry through their USSP: position, height, speed and their accuracy. It depends on the operator, so it complements Remote ID and never replaces it.',
-      items: [
-        'Operator software streams telemetry to its USSP over an authenticated connection.',
-      ],
-    },
+    connectTitle: 'How a receiver connects',
+    connect: [
+      'Each receiver is registered with its mounted position and has credentials of its own.',
+      'Every report is signed; a report far from the platform’s clock, or one that repeats an earlier report, is refused.',
+      'After an outage a receiver sends what it heard in the meantime, with the original times of reception.',
+      'Credentials rotate with a grace period, or are revoked at once if a receiver is lost.',
+      'A receiver that reports from somewhere other than its mounted position is recorded.',
+      'Any receiver that implements the documented interface can report.',
+    ],
+    statusTitle: 'How an unknown drone appears',
+    statusLead:
+      'Every track is compared with the registry and receives one identification status. Nothing is filtered out: a drone that cannot be identified is on the picture, and says so.',
+    statuses: [
+      { name: 'Registered', body: 'The operator registration that was broadcast or reported is valid in the registry.' },
+      { name: 'Suspended', body: 'The registration exists but is suspended.' },
+      { name: 'Unknown operator', body: 'The registration is not in the registry, or it does not match the aircraft.' },
+      { name: 'Unidentified', body: 'The aircraft was seen, but it gave no usable identification.' },
+      { name: 'Pending', body: 'The check has not been answered; the track is shown with its status still open.' },
+    ],
+    statusNote:
+      'Each track also carries its trust label, such as “as broadcast and unverified” or “as reported by a provider”, and the age of its last position. An unregistered aircraft in a restricted zone, or a mismatch between what was broadcast and the registry, opens a violation for an inspector to review.',
+    mannedTitle: 'Manned aircraft',
+    manned:
+      'ADS-B receivers hear the positions that manned aircraft broadcast. They feed the ANSP, which normalises them into one manned traffic picture and streams it to USSPs and to the authority. A manned aircraft in an emergency near an active drone flight is brought to the operator’s attention.',
     silentTitle: 'A silent source is shown as silent',
     silent:
-      'Every source reports its own status. A receiver that stops reporting is shown as stale or silent, with the time it went quiet — never as an empty sky.',
+      'A receiver that stops reporting is shown as stale or silent, with the time it went quiet. A source that somebody switched off shows who did it and why. The picture never presents missing data as an empty sky.',
   },
   security: {
-    title: 'Security & standards',
+    title: 'Security and reliability',
     lead:
-      'The platform handles personal data, holds an audit record and publishes information other systems rely on. These are the principles it is built on.',
-    principles: [
+      'The platform holds personal data and an official record, and publishes information that other systems act on. This is how it protects them and how it behaves when something fails.',
+    securityTitle: 'Security',
+    groups: [
       {
-        title: 'Systems authenticate each other',
+        title: 'Sign-in and accounts',
         items: [
-          'Mutual TLS on machine-to-machine routes between systems.',
-          'Short-lived, scoped and audience-bound OAuth2 tokens from one ecosystem issuer, with a published key set.',
-          'Webhooks signed by the sender and verified by the receiver.',
+          'Multi-factor sign-in with one-time codes for console accounts and operator administrators.',
+          'Passwords are stored as memory-hard hashes; repeated failures lock the account.',
+          'Roles carry the least privilege each task needs.',
         ],
       },
       {
-        title: 'Information keeps its provenance',
+        title: 'Two-person approval',
         items: [
-          'Publications are signed by their publisher and by the CISP, so a subscriber can check where data came from.',
-          'Signing keys rotate with an overlap period, so verification never breaks during a rotation.',
+          'Sensitive acts on administrator accounts, such as creating an administrator or resetting an administrator’s sign-in, need a second administrator to approve.',
+          'Rotating the key that signs the systems’ tokens needs two people as well.',
         ],
       },
       {
-        title: 'Sensors are authenticated',
+        title: 'Personal data',
         items: [
-          'Each receiver has its own credentials and signs every report.',
-          'Clock-skew and replay checks on every request; credentials can be rotated or revoked at once.',
-          'Receivers are receive-only.',
+          'Personal data in the registry is encrypted at the application layer.',
+          'Reading it requires a stated purpose, and the read is recorded.',
+          'Registration checks answer with the status only.',
+          'The identity of an occurrence reporter is visible only to the role that handles the report.',
         ],
       },
       {
-        title: 'A verifiable supply chain',
+        title: 'Audit',
         items: [
-          'Container images are built in CI only, signed, and carry a software bill of materials (SBOM); signatures are verified before deployment.',
-          'Dependencies are pinned and verified by checksum.',
-          'Secret scanning in CI; no secret or key is ever committed.',
+          'Changes, exports and sensitive reads are written to an append-only log.',
+          'The log is hash-chained, and its integrity can be verified at any time.',
+          'Evidence packs are sealed by hash and signature and re-verified periodically.',
         ],
       },
       {
-        title: 'Personal data is protected',
+        title: 'Between systems',
         items: [
-          'Registry personal data is encrypted at the application layer.',
-          'Registration checks answer with status only.',
-          'The remote pilot’s position is shown only to authorised oversight roles.',
-          'The identity of an occurrence reporter is visible only to the role that handles occurrence reports.',
+          'Mutual TLS between systems.',
+          'Short-lived, scoped tokens from one issuer, with a published key set.',
+          'Publications and webhooks are signed by the sender and verified by the receiver.',
+          'Each Remote ID receiver has its own credentials and signs every report.',
         ],
       },
       {
-        title: 'Accounts and records',
+        title: 'Verified releases',
         items: [
-          'Multi-factor authentication for console accounts; passwords stored as slow hashes.',
-          'Roles with the least privilege each task needs; sensitive queries carry a stated purpose and are audited.',
-          'An append-only audit log, and evidence packs sealed by hash.',
+          'Every release is a signed container image with a software bill of materials.',
+          'The signature and the bill of materials are verified before an image is deployed.',
+          'Images are deployed by digest, so what runs is exactly what was signed.',
         ],
       },
     ],
-    standardsTitle: 'Regulations and standards',
-    standardsLead: 'The systems are designed against the following texts and their published data schemas.',
-    standardsHead: { name: 'Text', scope: 'What it covers here' },
-    standards: [
-      { name: 'Regulation (EU) 2021/664', scope: 'The U-space regulatory framework: roles, services, common information' },
-      { name: 'Regulations (EU) 2021/665 and 2021/666', scope: 'ATS provider obligations in U-space; manned aircraft in U-space airspace' },
-      { name: 'Regulation (EU) 2019/947 and 2019/945', scope: 'UAS operations, registration and Remote ID' },
-      { name: 'Regulation (EU) 376/2014', scope: 'Occurrence reporting' },
-      { name: 'EUROCAE ED-318', scope: 'Geographical zones and U-space airspace data' },
-      { name: 'EUROCAE ED-269', scope: 'Geographical zone data (import)' },
-      { name: 'ASTM F3411', scope: 'Broadcast and network Remote ID' },
-      { name: 'ASTM F3548', scope: 'Strategic coordination, constraints and conformance' },
-      { name: 'ASD-STAN prEN 4709-002', scope: 'Direct Remote ID broadcast' },
+    reliabilityTitle: 'Reliability',
+    reliabilityLead: 'A traffic system must say what it does not know. These behaviours are part of the product.',
+    reliability: [
+      {
+        title: 'Honest about its inputs',
+        body: 'Every source has a visible state and age. Late, stale, unreachable and switched-off inputs are named on the screen that depends on them.',
+      },
+      {
+        title: 'Decisions on current data only',
+        body: 'A flight decision is granted only on airspace data that is still current when the decision is made, and it records the versions it used.',
+      },
+      {
+        title: 'Separate failure domains',
+        body: 'Each system has its own services and databases. If the common information service is unreachable, restrictions still reach providers by a direct, signed path.',
+      },
+      {
+        title: 'Deliveries that are accounted for',
+        body: 'Publications, restrictions and notices go through delivery queues with a record of each attempt, automatic retries and an alarm when a delivery fails.',
+      },
+      {
+        title: 'Backups with restore checks',
+        body: 'Each backup is read back before it is kept, and restore checks load backups into scratch databases and compare the contents.',
+      },
+      {
+        title: 'Retention and legal holds',
+        body: 'Oversight records are archived with integrity checks and kept for their retention period; records under a legal hold are kept until it is lifted.',
+      },
     ],
-    standardsNote:
-      'Designed against these texts; no certification is claimed on this site.',
   },
   openSource: {
-    title: 'Open source',
+    title: 'Standards and open source',
     lead:
-      'The two components every system shares are developed in public and released under the Apache License 2.0.',
-    repos: [
+      'chikox follows the European U-space framework and the industry standards its roles exchange data in. The parts every system shares are published as open source.',
+    standardsTitle: 'Regulations and standards',
+    standardsLead: 'What each text covers in the platform.',
+    standardsHead: { name: 'Text', scope: 'What it covers here' },
+    standards: [
+      { name: 'Regulation (EU) 2021/664', scope: 'The U-space framework: the roles, the U-space services and the common information service' },
+      { name: 'Regulation (EU) 2021/665', scope: 'Obligations of air traffic service providers in U-space airspace, including dynamic reconfiguration' },
+      { name: 'Regulation (EU) 2019/947', scope: 'Registration of UAS operators and the rules of UAS operations' },
+      { name: 'Regulation (EU) 376/2014', scope: 'Occurrence reporting, kept apart from enforcement' },
+      { name: 'ASTM F3411', scope: 'Remote ID: direct broadcast and network Remote ID' },
+      { name: 'ASTM F3548', scope: 'Strategic coordination between USSPs, constraints and conformance' },
+      { name: 'EUROCAE ED-318', scope: 'Geo-zone and U-space airspace data' },
+      { name: 'EUROCAE ED-269', scope: 'Geo-zone data, imported and exported' },
+      { name: 'OpenAPI 3.1, OAuth 2.0', scope: 'Interface descriptions and machine authentication' },
+    ],
+    openTitle: 'Open-source components',
+    openLead:
+      'Two components are shared by all four systems and are published under the Apache License 2.0.',
+    components: [
       {
         name: 'uspace-core',
         kind: 'Go library',
-        body: 'The shared judgement library. A library, not a service: no process, no port, no database. Each system compiles it in and pins a released version, so every safety judgement lives in one place.',
+        body: 'The rules every system applies, in one library. Each system builds it in, so the same question gets the same answer everywhere. Its behaviour is fixed by a published set of test cases.',
         items: [
-          'Open Drone ID decoding',
-          'Geodesy, terrain and geoid',
-          'ED-269 and ED-318 zone data',
-          'ASTM F3411 and F3548 types',
-          'Identification, zone judgement, proximity and alerting',
-          'Receiver report and token verification',
+          'Remote ID message decoding',
+          'Geometry, terrain height and geoid',
+          'ED-269 and ED-318 geo-zone data',
+          'ASTM F3411 and F3548 data types',
+          'Identification, zone and height rules, proximity and alerting',
+          'Verification of receiver reports and tokens',
         ],
       },
       {
         name: 'uspace-ui',
-        kind: 'UI kit',
-        body: 'The shared interface kit the consoles and portals are built on. It renders what each system’s API says and judges nothing.',
+        kind: 'Interface kit',
+        body: 'The kit all consoles and portals are built on. It draws what each system reports and decides nothing itself.',
         items: [
-          'Map components and layers with legends: zones, tracks, alerts, manned traffic, receivers',
-          'Two languages, ka and en, with bundled Noto Sans fonts',
-          'Live-feed client with source and degraded-state components',
-          'Accessible table and form kits',
+          'Map layers and legends for zones, tracks, alerts, manned traffic and receivers',
+          'Two languages, with bundled Noto Sans fonts',
+          'Light and dark themes',
+          'Live-data client with status and degraded-state components',
+          'Accessible tables and forms',
         ],
       },
     ],
     reportTitle: 'Reporting a vulnerability',
-    report:
-      'Please report security issues privately by email to info@chikox.net, not in public.',
-    otherTitle: 'The systems themselves',
-    other:
-      'The four systems are built on these components. Their source is not public.',
+    report: 'Please report security issues privately by email to info@chikox.net.',
   },
   contact: {
     title: 'Contact',
@@ -558,19 +867,81 @@ export const en: Dict = {
     emailLabel: 'Email',
     topicsTitle: 'What to write about',
     topics: [
-      'A demonstration of the platform against simulated traffic',
-      'Deploying the platform for an authority, an ANSP or a service provider',
-      'Interface documentation for a third-party USSP',
+      'A demonstration of the platform',
+      'Deploying it for an authority, an air navigation service provider or a U-space service provider',
+      'Connecting another USSP or operator fleet software',
       'Remote ID and ADS-B receivers',
       'The open-source components',
     ],
     privacyTitle: 'Privacy',
     privacy:
-      'This site sets no cookies and uses no analytics or trackers. It has no forms: an email you send is the only information we receive.',
+      'This site sets no cookies and uses no analytics or trackers. It has no forms: an email you send is the only information we receive. Your theme choice is kept in your browser and nowhere else.',
   },
   notFound: {
     title: 'Page not found',
     body: 'The page you were looking for does not exist or has moved.',
     home: 'Go to the home page',
+  },
+  shots: {
+    authorityAircraft: {
+      alt: 'Authority live picture, aircraft list: three unmanned aircraft with serial numbers, two labelled registered and one labelled unknown operator, each with height, speed and age, and one manned aircraft from the ANSP.',
+      caption: 'Authority, live picture: every aircraft with its identification status and the age of its last position.',
+    },
+    authorityViolations: {
+      alt: 'Authority violations list with two rows: above the height limit, a warning, and zone incursion, critical; each row shows the aircraft as broadcast, the evidence and when it was opened.',
+      caption: 'Authority, violations: findings from the authority’s own evidence, with severity, evidence and review status.',
+    },
+    authorityRegister: {
+      alt: 'Authority registry, the form to register an operator, with sections for identity, contact and address, and validity, and tabs for operators, UAS, remote pilots, import and applications.',
+      caption: 'Authority, registry: registering a UAS operator.',
+    },
+    usspJoin: {
+      alt: 'USSP portal, register an operator: one field for the full operator registration number and a button to ask for the confirmation link.',
+      caption: 'USSP portal: an operator joins with the registration number the authority issued.',
+    },
+    usspClients: {
+      alt: 'USSP portal, machine clients: two clients with their scopes (intents, telemetry, traffic, geo-awareness), state and bound drone serial numbers.',
+      caption: 'USSP portal, machine clients: credentials for fleet software, with scopes and bound serial numbers.',
+    },
+    usspIntentNew: {
+      alt: 'USSP portal, the form to file an operational intent: aircraft and operator fields, then area and height.',
+      caption: 'USSP portal: filing an operational intent.',
+    },
+    usspIntentAccepted: {
+      alt: 'USSP portal, an accepted intent: state accepted, decision authorised, the authorisation number, the time window, no conflicts, two conditions, and the actions activate, modify and end.',
+      caption: 'USSP portal: an authorised intent with its key facts, conflicts, conditions and next actions.',
+    },
+    usspAlert: {
+      alt: 'USSP portal, traffic information alerts: a critical converging-aircraft alert with time and distance at closest point, escalated to the supervisor and awaiting acknowledgement.',
+      caption: 'USSP portal, alerts during a flight: a converging aircraft, with the closest point of approach and the escalation.',
+    },
+    usspOverview: {
+      alt: 'USSP supervisor console overview: a status strip of inputs (unreachable, stale, lagging, never heard, switched off, healthy), counters for escalations, critical alerts, emergency cases and non-conforming intents, and a notice naming the input that is missing.',
+      caption: 'USSP console, overview: what needs handling now, and which inputs are missing or late.',
+    },
+    usspAlerts: {
+      alt: 'USSP supervisor console, alerts: one escalation to handle and three active alerts: converging aircraft, outside the authorised intent, and zone incursion.',
+      caption: 'USSP console, alerts: escalations first, then every active alert.',
+    },
+    cispPublications: {
+      alt: 'CISP console, publications: versions of the geographical zones dataset with the time received, the publisher and the number of objects added, changed and removed; tabs for U-space airspace, dynamic restrictions and the USSP list.',
+      caption: 'CISP console, publications: every version of each dataset, with what changed.',
+    },
+    cispDeliveries: {
+      alt: 'CISP console, the deliveries of a subscription in the last 24 hours: one failed after three attempts, with a retry button, and one delivered.',
+      caption: 'CISP console, a subscription: each delivery with its attempts and result.',
+    },
+    anspRestriction: {
+      alt: 'ANSP console, an active restriction: the actions extend and end now, the time window, U-space airspace, zone type, limits and reason, and the delivery state for the CISP and the DSS.',
+      caption: 'ANSP console, a restriction: its window, limits and reason, and the delivery state for each destination.',
+    },
+    anspInbox: {
+      alt: 'ANSP console, coordination inbox: an escalated non-conformance notice and an intent notice from a USSP, with the details of the selected notice and an acknowledge button.',
+      caption: 'ANSP console, coordination inbox: notices from USSPs, escalated ones first.',
+    },
+    anspAdapters: {
+      alt: 'ANSP console, surveillance adapters: one running, one disabled with who disabled it, when and why, and one silent since a given time, each with counters.',
+      caption: 'ANSP console, surveillance adapters: running, switched off by whom and why, or silent since when.',
+    },
   },
 };

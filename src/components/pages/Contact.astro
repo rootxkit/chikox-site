@@ -13,33 +13,43 @@ const c = t(locale).contact;
   <div class="wrap">
     <h1>{c.title}</h1>
     <p class="lead">{c.lead}</p>
+    <p class="email">
+      <span class="label">{c.emailLabel}</span>
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
   </div>
 </header>
 
 <section class="section">
-  <div class="wrap grid grid-2">
-    <div class="card">
-      <h2 class="h3">{c.emailLabel}</h2>
-      <p class="email"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-      <h2 class="h3">{c.topicsTitle}</h2>
+  <div class="wrap facts">
+    <div class="fact">
+      <h2>{c.topicsTitle}</h2>
       <ul>
         {c.topics.map((topic) => <li>{topic}</li>)}
       </ul>
     </div>
-    <div>
-      <h2 class="h3">{c.privacyTitle}</h2>
+    <div class="fact">
+      <h2>{c.privacyTitle}</h2>
       <p>{c.privacy}</p>
     </div>
   </div>
 </section>
 
 <style>
-  .h3 {
-    font-size: 1.125rem;
-  }
   .email {
-    font-size: 1.35rem;
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem);
+    font-weight: 700;
+  }
+  .label {
+    display: block;
+    font-size: 0.8125rem;
     font-weight: 600;
-    margin-bottom: 1.5rem;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+  .fact h2 {
+    font-size: 1.125rem;
+    letter-spacing: 0;
   }
 </style>

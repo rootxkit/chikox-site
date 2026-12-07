@@ -1,6 +1,5 @@
 ---
-import Pipeline from '../Pipeline.astro';
-import Screenshots from '../Screenshots.astro';
+import Shot from '../Shot.astro';
 import SystemCards from '../SystemCards.astro';
 import { pathFor, t, type Locale } from '../../i18n';
 
@@ -12,42 +11,93 @@ const { locale } = Astro.props;
 const h = t(locale).home;
 ---
 
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">{h.eyebrow}</span>
-    <h1>{h.title}</h1>
-    <p class="lead">{h.lead}</p>
-    <div class="actions">
-      <a class="btn btn-primary" href={pathFor(locale, 'platform')}>{h.primaryCta}</a>
-      <a class="btn btn-secondary" href={pathFor(locale, 'contact')}>{h.secondaryCta}</a>
+<section class="page-head hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">{h.eyebrow}</span>
+      <h1>{h.title}</h1>
+      <p class="lead">{h.lead}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={pathFor(locale, 'how')}>{h.primaryCta}</a>
+        <a class="btn btn-secondary" href={pathFor(locale, 'contact')}>{h.secondaryCta}</a>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <Shot locale={locale} id="usspIntentAccepted" eager sizes="(min-width: 64rem) 46vw, 94vw" />
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="systems">
+<section class="section" aria-labelledby="audience">
   <div class="wrap">
-    <h2 id="systems">{h.systemsTitle}</h2>
-    <p class="lead">{h.systemsLead}</p>
+    <h2 id="audience" class="section-head">{h.audienceTitle}</h2>
+    <div class="facts facts-4">
+      {
+        h.audiences.map((a) => (
+          <div class="fact">
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="systems">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="systems">{h.systemsTitle}</h2>
+      <p class="lead">{h.systemsLead}</p>
+    </div>
     <SystemCards locale={locale} />
   </div>
 </section>
 
 <section class="section" aria-labelledby="how">
   <div class="wrap">
-    <h2 id="how">{h.flowTitle}</h2>
-    <p class="lead">{h.flowLead}</p>
-    <Pipeline id="flow" pipeline={h.flow} />
-    <Screenshots locale={locale} route="home" />
+    <div class="section-head">
+      <h2 id="how">{h.howTitle}</h2>
+      <p class="lead">{h.howLead}</p>
+    </div>
+    <ol class="steps plain-list">
+      {
+        h.howSteps.map((s, i) => (
+          <li>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="after"><a class="more" href={pathFor(locale, 'how')}>{h.howCta}</a></p>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="product">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="product">{h.shotsTitle}</h2>
+      <p class="lead">{h.shotsLead}</p>
+    </div>
+    <div class="shots">
+      <Shot locale={locale} id="usspOverview" />
+      <div class="shots shots-2">
+        <Shot locale={locale} id="anspRestriction" sizes="(min-width: 56rem) 34rem, 94vw" />
+        <Shot locale={locale} id="usspIntentNew" sizes="(min-width: 56rem) 34rem, 94vw" />
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section" aria-labelledby="principles">
   <div class="wrap">
-    <h2 id="principles">{h.principlesTitle}</h2>
-    <div class="grid grid-2">
+    <h2 id="principles" class="section-head">{h.principlesTitle}</h2>
+    <div class="facts">
       {
         h.principles.map((p) => (
-          <div class="card">
+          <div class="fact">
             <h3>{p.title}</h3>
             <p>{p.body}</p>
           </div>
@@ -57,44 +107,104 @@ const h = t(locale).home;
   </div>
 </section>
 
-<section class="section" aria-labelledby="sensors">
-  <div class="wrap teaser">
-    <div>
-      <h2 id="sensors">{h.sensorsTitle}</h2>
-      <p class="prose">{h.sensorsBody}</p>
-      <a href={pathFor(locale, 'sensors')}>{h.sensorsCta} →</a>
+<section class="section section-alt" aria-labelledby="standards">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="standards">{h.standardsTitle}</h2>
+      <p class="lead">{h.standardsLead}</p>
     </div>
-    <svg class="teaser-art" viewBox="0 0 200 140" aria-hidden="true" focusable="false">
-      <circle class="d-radio" cx="100" cy="100" r="28"></circle>
-      <circle class="d-radio" cx="100" cy="100" r="52"></circle>
-      <circle class="d-radio" cx="100" cy="100" r="76"></circle>
-      <rect class="d-box-accent" x="86" y="88" width="28" height="24" rx="5"></rect>
-      <line class="d-edge-accent" x1="100" y1="88" x2="100" y2="70"></line>
-      <circle class="d-head-accent" cx="100" cy="68" r="3"></circle>
-    </svg>
+    <ul class="chips">
+      {h.standards.map((s) => <li>{s}</li>)}
+    </ul>
+    <p class="after"><a class="more" href={pathFor(locale, 'openSource')}>{h.standardsCta}</a></p>
   </div>
 </section>
 
 <style>
-  .hero {
-    padding: 4rem 0 3rem;
-  }
-  .hero h1 {
-    max-width: 50rem;
-  }
-  .teaser {
+  .hero-grid {
     display: grid;
-    gap: 2rem;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
   }
-  @media (min-width: 48rem) {
-    .teaser {
-      grid-template-columns: 2fr 1fr;
+  @media (min-width: 64rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+      gap: 3.5rem;
     }
   }
-  .teaser-art {
-    width: 100%;
-    max-width: 16rem;
-    justify-self: center;
+  .hero .lead {
+    margin-bottom: 0;
+  }
+  @media (min-width: 68rem) {
+    .facts-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 2rem;
+    }
+  }
+  .steps {
+    display: grid;
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    counter-reset: none;
+  }
+  .steps li {
+    position: relative;
+    padding: 0 0 1.5rem 3.25rem;
+  }
+  .steps li::before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 2.25rem;
+    bottom: 0.25rem;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .steps li:last-child::before {
+    display: none;
+  }
+  .num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--bg);
+  }
+  .steps h3 {
+    margin: 0.2rem 0 0.3rem;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.975rem;
+  }
+  @media (min-width: 64rem) {
+    .steps {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+    .steps li {
+      padding: 3rem 0 0;
+    }
+    .steps li::before {
+      left: 2.5rem;
+      right: -1.25rem;
+      top: 1rem;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+  }
+  .after {
+    margin: 1.75rem 0 0;
   }
 </style>

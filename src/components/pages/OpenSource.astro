@@ -16,45 +16,82 @@ const o = t(locale).openSource;
   </div>
 </header>
 
-<section class="section">
-  <div class="wrap grid grid-2">
-    {
-      o.repos.map((r) => (
-        <article class="card repo">
-          <p class="kind">{r.kind}</p>
-          <h2>{r.name}</h2>
-          <p>{r.body}</p>
-          <ul>
-            {r.items.map((i) => <li>{i}</li>)}
-          </ul>
-        </article>
-      ))
-    }
+<section class="section" aria-labelledby="standards">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="standards">{o.standardsTitle}</h2>
+      <p class="lead">{o.standardsLead}</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{o.standardsHead.name}</th>
+          <th scope="col">{o.standardsHead.scope}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          o.standards.map((row) => (
+            <tr>
+              <th scope="row">{row.name}</th>
+              <td>{row.scope}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap grid grid-2">
-    <div>
+<section class="section section-alt" aria-labelledby="open">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="open">{o.openTitle}</h2>
+      <p class="lead">{o.openLead}</p>
+    </div>
+    <div class="grid grid-2">
+      {
+        o.components.map((r) => (
+          <article class="card">
+            <p class="kind">{r.kind}</p>
+            <h3 class="name">{r.name}</h3>
+            <p>{r.body}</p>
+            <ul>
+              {r.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <div class="report">
       <h2>{o.reportTitle}</h2>
       <p>{o.report}</p>
-    </div>
-    <div>
-      <h2>{o.otherTitle}</h2>
-      <p>{o.other}</p>
     </div>
   </div>
 </section>
 
 <style>
   .kind {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--accent) !important;
     margin-bottom: 0.25rem;
   }
-  .repo h2 {
-    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-    font-size: 1.4rem;
+  .name {
+    font-family: var(--mono);
+    font-size: 1.35rem !important;
+    letter-spacing: 0 !important;
+  }
+  .report {
+    margin-top: 2.5rem;
+    max-width: 48rem;
+  }
+  .report h2 {
+    font-size: 1.125rem;
+    letter-spacing: 0;
+  }
+  .report p {
+    margin: 0;
+    color: var(--muted);
   }
 </style>

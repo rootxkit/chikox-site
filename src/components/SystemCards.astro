@@ -3,23 +3,26 @@ import { SYSTEM_KEYS, pathFor, t, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
+  /** Heading level of the card titles. */
+  level?: 'h2' | 'h3';
 }
 
-const { locale } = Astro.props;
+const { locale, level: H = 'h3' } = Astro.props;
 const d = t(locale);
 ---
 
-<ul class="grid grid-4 cards" role="list">
+<ul class="grid grid-4 plain-list sys-cards">
   {
     SYSTEM_KEYS.map((key) => {
       const s = d.systems[key];
       return (
-        <li class="card sys-card">
-          <h3>
-            <a href={pathFor(locale, key)}>{s.name}</a>
-          </h3>
+        <li class="sys-card">
           <p class="role">{s.role}</p>
-          <p>{s.card}</p>
+          <H class="name">
+            <a href={pathFor(locale, key)}>{s.name}</a>
+          </H>
+          <p class="text">{s.card}</p>
+          <span class="go" aria-hidden="true">{d.ui.learnMore}</span>
         </li>
       );
     })
@@ -27,41 +30,69 @@ const d = t(locale);
 </ul>
 
 <style>
-  .cards {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .cards li + li {
-    margin-top: 0;
-  }
   .sys-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-top: 3px solid var(--accent);
+    border-radius: 4px 4px var(--radius) var(--radius);
+    padding: 1.25rem 1.375rem 1.125rem;
   }
-  .sys-card h3 a {
+  :global(.section-alt) .sys-card {
+    background: var(--bg);
+  }
+  .role {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  @media (min-width: 64rem) {
+    .role {
+      min-height: 2.7em;
+    }
+  }
+  .name {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .name a {
     color: var(--fg);
     text-decoration: none;
   }
-  .sys-card h3 a::after {
+  .name a::after {
     content: '';
     position: absolute;
     inset: 0;
   }
+  .text {
+    color: var(--muted);
+    font-size: 0.975rem;
+    margin-bottom: 1rem;
+  }
+  .go {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .go::after {
+    content: ' \2192';
+  }
   .sys-card:hover {
     border-color: var(--accent);
+  }
+  .sys-card:hover .go {
+    text-decoration: underline;
   }
   .sys-card:focus-within {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
-  .sys-card h3 a:focus-visible {
+  .name a:focus-visible {
     outline: none;
-  }
-  .role {
-    font-size: 0.875rem;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 0.5rem;
   }
 </style>

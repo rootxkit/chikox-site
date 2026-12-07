@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../layouts/Base.astro';
 import Contact from '../components/pages/Contact.astro';
 import Home from '../components/pages/Home.astro';
+import How from '../components/pages/How.astro';
 import OpenSource from '../components/pages/OpenSource.astro';
 import Platform from '../components/pages/Platform.astro';
 import Security from '../components/pages/Security.astro';
@@ -30,6 +31,7 @@ const isSystem = (SYSTEM_KEYS as readonly string[]).includes(route);
 
 <Base locale={locale} route={route}>
   {route === 'home' && <Home locale={locale} />}
+  {route === 'how' && <How locale={locale} />}
   {route === 'platform' && <Platform locale={locale} />}
   {isSystem && <System locale={locale} system={route as SystemKey} />}
   {route === 'sensors' && <Sensors locale={locale} />}

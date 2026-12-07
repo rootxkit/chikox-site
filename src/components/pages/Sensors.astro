@@ -1,5 +1,6 @@
 ---
 import Pipeline from '../Pipeline.astro';
+import Shot from '../Shot.astro';
 import { t, type Locale } from '../../i18n';
 
 interface Props {
@@ -8,81 +9,139 @@ interface Props {
 
 const { locale } = Astro.props;
 const s = t(locale).sensors;
-const kinds = [
-  { id: 'remote-id', c: s.rid },
-  { id: 'ads-b', c: s.adsb },
-];
 ---
 
 <header class="page-head">
   <div class="wrap">
     <h1>{s.title}</h1>
     <p class="lead">{s.lead}</p>
-    <div class="card callout">
-      <h2>{s.receiveOnlyTitle}</h2>
-      <p>{s.receiveOnly}</p>
-    </div>
   </div>
 </header>
 
-{
-  kinds.map(({ id, c }) => (
-    <section class="section" aria-labelledby={id}>
-      <div class="wrap">
-        <h2 id={id}>{c.title}</h2>
-        <p class="prose">{c.body}</p>
-        <Pipeline id={`${id}-path`} pipeline={c.path} radioFirst />
-        <div class="grid grid-2 two">
-          <div>
-            <h3>{s.receivesTitle}</h3>
-            <ul>
-              {c.receives.map((r) => <li>{r}</li>)}
-            </ul>
-          </div>
-          <div>
-            <h3>{c.connectTitle}</h3>
-            <ul>
-              {c.connect.map((r) => <li>{r}</li>)}
-            </ul>
-          </div>
+<section class="section" aria-label={s.title}>
+  <div class="wrap facts">
+    {
+      s.kinds.map((k) => (
+        <div class="fact kind">
+          <h2>{k.title}</h2>
+          <p>{k.body}</p>
+          <ul>
+            {k.items?.map((i) => <li>{i}</li>)}
+          </ul>
         </div>
-      </div>
-    </section>
-  ))
-}
+      ))
+    }
+  </div>
+</section>
 
-<section class="section" aria-labelledby="relay">
-  <div class="wrap prose">
-    <h2 id="relay">{s.relay.title}</h2>
-    <p>{s.relay.body}</p>
-    <ul>
-      {s.relay.items.map((r) => <li>{r}</li>)}
+<section class="section section-alt" aria-labelledby="path">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="path">{s.pathTitle}</h2>
+      <p class="lead">{s.pathLead}</p>
+    </div>
+    <Pipeline id="rid-path" pipeline={s.path} radioFirst />
+    <h3 class="connect-title">{s.connectTitle}</h3>
+    <ul class="connect">
+      {s.connect.map((c) => <li>{c}</li>)}
     </ul>
   </div>
 </section>
 
-<section class="section" aria-labelledby="silent">
-  <div class="wrap prose">
-    <h2 id="silent">{s.silentTitle}</h2>
-    <p>{s.silent}</p>
+<section class="section" aria-labelledby="unknown">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="unknown">{s.statusTitle}</h2>
+      <p class="lead">{s.statusLead}</p>
+    </div>
+    <div class="status-grid">
+      <div>
+        <dl class="statuses">
+          {
+            s.statuses.map((st) => (
+              <div>
+                <dt>{st.name}</dt>
+                <dd>{st.body}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="muted note">{s.statusNote}</p>
+      </div>
+      <Shot locale={locale} id="authorityAircraft" />
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-label={s.mannedTitle}>
+  <div class="wrap facts">
+    <div class="fact kind">
+      <h2>{s.mannedTitle}</h2>
+      <p>{s.manned}</p>
+    </div>
+    <div class="fact kind">
+      <h2>{s.silentTitle}</h2>
+      <p>{s.silent}</p>
+    </div>
   </div>
 </section>
 
 <style>
-  .callout {
-    margin-top: 1.5rem;
-    max-width: 46rem;
-    border-left: 4px solid var(--accent);
+  .kind h2 {
+    font-size: 1.35rem;
   }
-  .callout h2 {
-    font-size: 1.125rem;
-    margin-bottom: 0.4rem;
+  .kind {
+    padding-bottom: 0;
   }
-  .callout p {
+  .connect-title {
+    margin-top: 2.25rem;
+  }
+  .connect {
+    max-width: 52rem;
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+  .status-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .status-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3.5rem;
+    }
+  }
+  .statuses {
     margin: 0;
   }
-  .two {
-    margin-top: 2rem;
-    gap: 2rem;
+  .statuses > div {
+    display: grid;
+    gap: 0.15rem 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .statuses > div:first-child {
+    border-top-color: var(--line-strong);
+  }
+  @media (min-width: 36rem) {
+    .statuses > div {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+  }
+  .statuses dt {
+    font-weight: 600;
+  }
+  .statuses dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .note {
+    margin: 1.25rem 0 0;
+    font-size: 0.95rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
   }
 </style>

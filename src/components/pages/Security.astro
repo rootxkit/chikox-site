@@ -16,58 +16,39 @@ const s = t(locale).security;
   </div>
 </header>
 
-<section class="section">
-  <div class="wrap grid grid-2">
-    {
-      s.principles.map((p) => (
-        <div class="card">
-          <h2 class="h3">{p.title}</h2>
-          {p.body && <p>{p.body}</p>}
-          {p.items && (
-            <ul>
-              {p.items.map((i) => <li>{i}</li>)}
-            </ul>
-          )}
-        </div>
-      ))
-    }
-  </div>
-</section>
-
-<section class="section" aria-labelledby="standards">
+<section class="section" aria-labelledby="security">
   <div class="wrap">
-    <h2 id="standards">{s.standardsTitle}</h2>
-    <p class="lead">{s.standardsLead}</p>
-    <div class="table-wrap card">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{s.standardsHead.name}</th>
-            <th scope="col">{s.standardsHead.scope}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            s.standards.map((row) => (
-              <tr>
-                <td>{row.name}</td>
-                <td>{row.scope}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+    <h2 id="security" class="section-head">{s.securityTitle}</h2>
+    <div class="facts facts-3">
+      {
+        s.groups.map((g) => (
+          <div class="fact">
+            <h3>{g.title}</h3>
+            <ul>
+              {g.items?.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+        ))
+      }
     </div>
-    <p class="muted note">{s.standardsNote}</p>
   </div>
 </section>
 
-<style>
-  .h3 {
-    font-size: 1.125rem;
-  }
-  .note {
-    margin-top: 1rem;
-    font-size: 0.925rem;
-  }
-</style>
+<section class="section section-alt" aria-labelledby="reliability">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="reliability">{s.reliabilityTitle}</h2>
+      <p class="lead">{s.reliabilityLead}</p>
+    </div>
+    <div class="grid grid-3">
+      {
+        s.reliability.map((r) => (
+          <div class="card">
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
