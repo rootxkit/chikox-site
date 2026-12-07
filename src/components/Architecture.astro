@@ -1,15 +1,17 @@
 ---
 // The architecture of the four systems and the sensors as inline SVG.
 // Colours come from the theme tokens; all text comes from the dictionary.
-// The same flows are listed as text below the figure for small screens
-// and for screen readers.
+// On narrow screens the figure scrolls sideways inside its frame; the same
+// flows are listed as text below it.
 import type { ArchitectureLabels } from '../i18n/types';
 
 interface Props {
   labels: ArchitectureLabels;
+  /** Shown under the figure on narrow screens, where the diagram scrolls. */
+  scrollHint: string;
 }
 
-const { labels: L } = Astro.props;
+const { labels: L, scrollHint } = Astro.props;
 
 const W = 1000;
 const H = 604;
@@ -36,7 +38,7 @@ interface Edge {
 
 const edges: Edge[] = [
   { d: 'M135,448 L135,267', labels: [{ x: 147, y: 400, anchor: 'start', text: L.edges.observations }] },
-  { d: 'M500,448 L500,387', labels: [{ x: 488, y: 422, anchor: 'end', text: L.edges.tunnel }] },
+  { d: 'M500,448 L500,387', labels: [{ x: 488, y: 422, anchor: 'end', text: L.edges.surveillance }] },
   { d: 'M190,178 L382,84', labels: [{ x: 282, y: 108, anchor: 'end', text: L.edges.zones }] },
   { d: 'M560,298 L560,117', labels: [{ x: 572, y: 152, anchor: 'start', text: L.edges.restrictions }] },
   { d: 'M617,82 L797,177', labels: [{ x: 700, y: 106, anchor: 'start', text: L.edges.publications }] },
@@ -60,6 +62,7 @@ const radio = [
 ---
 
 <figure class="diagram">
+  <div class="diagram-scroll" tabindex="0" role="group" aria-labelledby="arch-title">
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="arch-title">
     <title id="arch-title">{L.label}</title>
     <defs>
@@ -108,5 +111,7 @@ const radio = [
       )
     }
   </svg>
+  </div>
+  <p class="scroll-hint">{scrollHint}</p>
   <figcaption>{L.footnote}</figcaption>
 </figure>

@@ -1,11 +1,12 @@
 # chikox-site
 
-The informational website of chikox, served at https://chikox.net. Static,
+The product website of chikox, served at https://chikox.net. Static,
 bilingual: Georgian (`ka`, default) at `/`, English at `/en/`.
 
 Built with [Astro](https://astro.build) as plain static HTML and CSS. No
-client-side JavaScript, no cookies, no analytics, no third-party requests:
-fonts are self-hosted from `@fontsource`.
+cookies, no analytics, no third-party requests: fonts are self-hosted from
+`@fontsource`. The only script is `public/theme.js` (the light/dark
+toggle), served from the site itself; everything else works without it.
 
 ## Local development
 
@@ -30,16 +31,26 @@ npm run verify    # check, build, link check and forbidden-string check
 | `src/pages/[...path].astro` | Generates every page in both locales |
 | `src/components/pages/` | One component per page type |
 | `src/components/Architecture.astro`, `Pipeline.astro` | Inline SVG diagrams; colours follow the theme |
-| `src/data/screenshots.ts` | Console screenshots per page. Empty: nothing is rendered until entries are added (see the comment in the file) |
+| `src/components/Shot.astro`, `src/data/shots.ts` | Product screenshots in framed figures. Files and sizes are in `shots.ts`; alt text and captions are in the dictionaries |
+| `public/shots/` | The screenshots, as WebP, one per language (`<name>.en.webp`, `<name>.ka.webp`), each with a 720 px variant where it is wide enough |
+| `src/styles/global.css` | Design tokens for the light and dark themes, type scale and shared components |
+| `public/theme.js` | Theme toggle: follows the system setting until the visitor picks a theme |
 | `src/pages/404.astro`, `sitemap.xml.ts`, `robots.txt.ts` | 404 page (both languages), sitemap with hreflang alternates, robots |
 | `public/_headers` | Security and cache headers, applied by Cloudflare |
 | `scripts/check-links.mjs` | Internal link checker used in CI |
-| `scripts/check-forbidden.mjs` | Fails CI if the built site contains hostnames, addresses or other text that must not be published |
+| `scripts/check-forbidden.mjs` | Fails CI if the built site contains hostnames, addresses or other text that must not be published, or wording about plans, testing or status instead of the product |
 
-Content rules: the site describes the platform at the level of principles.
-It names no hostnames, addresses, sign-in URLs, configuration names,
-customers, countries or agencies, and no repository or GitHub links.
-`scripts/check-forbidden.mjs` enforces part of this; review covers the rest.
+Content rules: the site describes what the product does, in the present
+tense. It names no hostnames, addresses, sign-in URLs, configuration names,
+customers, countries or agencies, and no repository or GitHub links, and it
+says nothing about plans, testing or status. `scripts/check-forbidden.mjs`
+enforces part of this; review covers the rest.
+
+Screenshots are public like everything else here: add only images of
+mock data, with no real personal names, hostnames or agencies in them, and
+give each one alt text and a caption in both dictionaries. Map views show
+the real base map with its place names; the site's own text, alt text and
+captions included, still names no country, city or agency.
 
 ## Cloudflare Workers
 

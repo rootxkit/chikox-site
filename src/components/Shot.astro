@@ -1,0 +1,39 @@
+---
+// One product screenshot in a framed figure with a caption. The image
+// links to its full-size file, which helps on small screens.
+import { SHOTS } from '../data/shots';
+import { t, type Locale, type ShotId } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  id: ShotId;
+  /** Load eagerly: only for an image at the top of a page. */
+  eager?: boolean;
+  /** CSS sizes hint; defaults to the content width. */
+  sizes?: string;
+}
+
+const { locale, id, eager = false, sizes = '(min-width: 76rem) 70rem, 94vw' } = Astro.props;
+const d = t(locale);
+const f = SHOTS[id][locale];
+const text = d.shots[id];
+const halfSrc = f.half ? f.src.replace(/\.webp$/, `-${f.half}.webp`) : null;
+const srcset = halfSrc ? `${halfSrc} ${f.half}w, ${f.src} ${f.width}w` : undefined;
+---
+
+<figure class="shot" style={`--shot-w:${f.width}px`}>
+  <a class="shot-frame" href={f.src} title={d.ui.enlarge}>
+    <img
+      src={f.src}
+      srcset={srcset}
+      sizes={srcset ? sizes : undefined}
+      width={f.width}
+      height={f.height}
+      alt={text.alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  </a>
+  <figcaption>{text.caption}</figcaption>
+</figure>

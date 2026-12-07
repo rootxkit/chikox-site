@@ -32,9 +32,16 @@ const canonical = route ? new URL(pathFor(locale, route), site).href : null;
 const ogImage = new URL('/og.png', site).href;
 const switchHref = route ? pathFor(other, route) : pathFor(other, 'home');
 const footerSite = ROUTE_KEYS.filter((k) => !(SYSTEM_KEYS as readonly string[]).includes(k));
+const showCta = route !== null && route !== 'contact';
 
+/** A system page counts as inside "Systems" in the header. */
 function isCurrent(key: RouteKey): boolean {
-  return key === route;
+  if (key === route) return true;
+  return key === 'platform' && route !== null && (SYSTEM_KEYS as readonly string[]).includes(route);
+}
+function current(key: RouteKey): 'page' | 'true' | undefined {
+  if (key === route) return 'page';
+  return isCurrent(key) ? 'true' : undefined;
 }
 ---
 
@@ -44,6 +51,7 @@ function isCurrent(key: RouteKey): boolean {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <script is:inline src="/theme.js"></script>
     <link rel="preload" href={PRELOAD[locale]} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={FONT_CSS}></style>
     <meta name="description" content={meta.description} />
@@ -58,8 +66,8 @@ function isCurrent(key: RouteKey): boolean {
     {route && <link rel="alternate" hreflang="x-default" href={new URL(pathFor('ka', route), site).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111821" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
@@ -77,11 +85,11 @@ function isCurrent(key: RouteKey): boolean {
     <a class="skip" href="#main">{d.ui.skipToContent}</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href={pathFor(locale, 'home')} aria-current={isCurrent('home') ? 'page' : undefined}>
-          <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
-            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"></circle>
-            <circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2" opacity="0.55"></circle>
-            <circle cx="16" cy="16" r="2.5" fill="currentColor"></circle>
+        <a class="brand" href={pathFor(locale, 'home')} aria-current={route === 'home' ? 'page' : undefined}>
+          <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.25"></circle>
+            <circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2.25" opacity="0.55"></circle>
+            <circle cx="16" cy="16" r="2.75" fill="currentColor"></circle>
           </svg>
           <span>{SITE_NAME}</span>
         </a>
@@ -90,28 +98,50 @@ function isCurrent(key: RouteKey): boolean {
             {
               HEADER_NAV.map((key) => (
                 <li>
-                  <a href={pathFor(locale, key)} aria-current={isCurrent(key) ? 'page' : undefined}>
-                    {d.nav[key]}
+                  <a href={pathFor(locale, key)} aria-current={current(key)}>
+                    {d.navShort[key]}
                   </a>
                 </li>
               ))
             }
           </ul>
         </nav>
-        <a class="lang" href={switchHref} hreflang={t(other).htmlLang} lang={t(other).htmlLang} title={d.ui.languageSwitch}>
-          <span class="visually-hidden">{d.ui.languageSwitch}: </span>{d.otherLanguageName}
-        </a>
+        <div class="tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label={d.ui.themeToggle} title={d.ui.themeToggle}>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <a class="lang" href={switchHref} hreflang={t(other).htmlLang} lang={t(other).htmlLang} title={d.ui.languageSwitch}>
+            <span class="visually-hidden" lang={d.htmlLang}>{d.ui.languageSwitch}: </span>{d.otherLanguageName}
+          </a>
+        </div>
         <details class="nav-narrow">
           <summary>{d.ui.menu}</summary>
           <nav aria-label={d.ui.primaryNav}>
             <ul>
-              <li><a href={pathFor(locale, 'home')} aria-current={isCurrent('home') ? 'page' : undefined}>{d.nav.home}</a></li>
+              <li><a href={pathFor(locale, 'home')} aria-current={route === 'home' ? 'page' : undefined}>{d.nav.home}</a></li>
               {
                 HEADER_NAV.map((key) => (
                   <li>
-                    <a href={pathFor(locale, key)} aria-current={isCurrent(key) ? 'page' : undefined}>
+                    <a href={pathFor(locale, key)} aria-current={current(key)}>
                       {d.nav[key]}
                     </a>
+                    {key === 'platform' && (
+                      <ul class="sub">
+                        {SYSTEM_KEYS.map((s) => (
+                          <li>
+                            <a href={pathFor(locale, s)} aria-current={s === route ? 'page' : undefined}>
+                              {d.systems[s].name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))
               }
@@ -123,11 +153,24 @@ function isCurrent(key: RouteKey): boolean {
 
     <main id="main" tabindex="-1">
       <slot />
+      {
+        showCta && (
+          <section class="cta" aria-labelledby="cta-title">
+            <div class="wrap cta-inner">
+              <div>
+                <h2 id="cta-title">{d.cta.title}</h2>
+                <p>{d.cta.body}</p>
+              </div>
+              <a class="btn btn-primary" href={pathFor(locale, 'contact')}>{d.cta.button}</a>
+            </div>
+          </section>
+        )
+      }
     </main>
 
     <footer class="site-footer">
       <div class="wrap footer-grid">
-        <div>
+        <div class="footer-about">
           <p class="footer-brand">{SITE_NAME}</p>
           <p class="muted">{d.ui.footerTagline}</p>
         </div>
@@ -157,15 +200,25 @@ function isCurrent(key: RouteKey): boolean {
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     border-bottom: 1px solid var(--line);
     background: var(--surface);
+  }
+
+  @supports (backdrop-filter: blur(8px)) {
+    .site-header {
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: saturate(1.4) blur(10px);
+    }
   }
 
   .header-inner {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    min-height: 4rem;
+    gap: 0.75rem;
+    min-height: 3.75rem;
     flex-wrap: wrap;
   }
 
@@ -174,11 +227,15 @@ function isCurrent(key: RouteKey): boolean {
     align-items: center;
     gap: 0.5rem;
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     color: var(--fg);
     text-decoration: none;
     margin-right: auto;
     letter-spacing: -0.01em;
+  }
+
+  .brand:hover {
+    color: var(--fg);
   }
 
   .brand-mark {
@@ -194,7 +251,7 @@ function isCurrent(key: RouteKey): boolean {
 
   .nav-wide ul {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.125rem;
   }
 
   .nav-wide li + li,
@@ -205,11 +262,13 @@ function isCurrent(key: RouteKey): boolean {
   .nav-wide a,
   .nav-narrow a {
     display: block;
-    padding: 0.4rem 0.6rem;
+    padding: 0.45rem 0.7rem;
     border-radius: 6px;
     color: var(--fg);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.925rem;
+    font-weight: 500;
+    white-space: nowrap;
   }
 
   .nav-wide a:hover,
@@ -217,24 +276,74 @@ function isCurrent(key: RouteKey): boolean {
     background: var(--surface-2);
   }
 
-  .nav-wide a[aria-current='page'],
-  .nav-narrow a[aria-current='page'] {
+  .nav-wide a[aria-current] {
+    color: var(--accent);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--accent);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .nav-narrow a[aria-current] {
     color: var(--accent);
     font-weight: 600;
   }
 
-  .lang {
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding: 0.35rem 0.7rem;
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .theme-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+
+  :global(html.js) .theme-toggle {
+    display: inline-flex;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+  }
+
+  .theme-toggle .icon-sun,
+  .theme-toggle[aria-pressed='true'] .icon-moon {
+    display: none;
+  }
+
+  .theme-toggle[aria-pressed='true'] .icon-sun {
+    display: block;
+  }
+
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    height: 2.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
     text-decoration: none;
     color: var(--fg);
+    white-space: nowrap;
   }
 
   .lang:hover {
-    border-color: var(--accent);
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+    color: var(--fg);
   }
 
   .nav-narrow {
@@ -242,12 +351,15 @@ function isCurrent(key: RouteKey): boolean {
   }
 
   .nav-narrow summary {
+    display: inline-flex;
+    align-items: center;
+    height: 2.25rem;
     cursor: pointer;
     list-style: none;
-    padding: 0.35rem 0.7rem;
+    padding: 0 0.8rem;
     border: 1px solid var(--line);
-    border-radius: 6px;
-    font-size: 0.9rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
     font-weight: 600;
   }
 
@@ -255,21 +367,38 @@ function isCurrent(key: RouteKey): boolean {
     display: none;
   }
 
-  .nav-narrow[open] {
-    flex-basis: 100%;
-    order: 10;
-  }
-
   .nav-narrow[open] summary {
-    display: inline-block;
-    margin-bottom: 0.5rem;
+    background: var(--surface-2);
+    border-color: var(--line-strong);
   }
 
   .nav-narrow[open] nav {
-    padding-bottom: 0.75rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 0.5rem 0.625rem 1rem;
+    max-height: calc(100vh - 3.75rem);
+    overflow-y: auto;
   }
 
-  @media (max-width: 63.99rem) {
+  .nav-narrow nav a {
+    padding: 0.6rem 0.5rem;
+    font-size: 1rem;
+    white-space: normal;
+  }
+
+  .nav-narrow .sub {
+    padding-left: 1rem;
+    border-left: 1px solid var(--line);
+    margin: 0 0 0.25rem 0.5rem;
+  }
+
+  @media (max-width: 65.99rem) {
     .nav-wide {
       display: none;
     }
@@ -278,23 +407,68 @@ function isCurrent(key: RouteKey): boolean {
     }
   }
 
+  main:focus {
+    outline: none;
+  }
+
+  .cta {
+    border-top: 1px solid var(--line);
+    background: var(--accent-soft);
+    padding: clamp(2.25rem, 1.75rem + 2vw, 3.5rem) 0;
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2.5rem;
+  }
+
+  .cta-inner > div {
+    flex: 1 1 24rem;
+    max-width: 44rem;
+  }
+
+  .cta h2 {
+    margin-bottom: 0.35em;
+  }
+
+  .cta p {
+    margin: 0;
+    color: var(--muted);
+  }
+
   .site-footer {
     border-top: 1px solid var(--line);
     background: var(--surface);
-    padding: 2.5rem 0 3rem;
-    margin-top: 3rem;
-    font-size: 0.95rem;
+    padding: 3rem 0 3.5rem;
+    font-size: 0.925rem;
   }
 
   .footer-grid {
     display: grid;
-    gap: 1.5rem;
-    grid-template-columns: 1fr;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  @media (min-width: 40rem) {
+  @media (min-width: 36rem) {
     .footer-grid {
-      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .footer-about {
+      grid-column: 1 / -1;
+      max-width: 34rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1.4fr 1.2fr;
+    }
+    .footer-about {
+      grid-column: auto;
+      padding-right: 2rem;
     }
   }
 
@@ -306,7 +480,9 @@ function isCurrent(key: RouteKey): boolean {
 
   .footer-head {
     font-weight: 600;
-    margin-bottom: 0.4rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
   }
 
   .site-footer ul {
@@ -316,10 +492,16 @@ function isCurrent(key: RouteKey): boolean {
   }
 
   .site-footer li + li {
-    margin-top: 0.25rem;
+    margin-top: 0.35rem;
   }
 
-  main:focus {
-    outline: none;
+  .site-footer a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--accent);
+    text-decoration: underline;
   }
 </style>

@@ -1,0 +1,196 @@
+---
+import Architecture from '../Architecture.astro';
+import Pipeline from '../Pipeline.astro';
+import Shot from '../Shot.astro';
+import { pathFor, t, type Locale, type ShotId } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const d = t(locale);
+const w = d.how;
+
+/** The screenshots shown beside each step of the journey, in order. */
+const STEP_SHOTS: ShotId[][] = [
+  ['authorityRegister'],
+  ['usspJoin'],
+  ['usspClients'],
+  ['usspIntentNew'],
+  ['usspIntentAccepted', 'cispMap'],
+  ['usspTraffic'],
+  ['authorityPicture'],
+];
+---
+
+<header class="page-head">
+  <div class="wrap">
+    <h1>{w.title}</h1>
+    <p class="lead">{w.lead}</p>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="journey">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="journey">{w.journeyTitle}</h2>
+      <p class="lead">{w.journeyLead}</p>
+    </div>
+    <ol class="journey plain-list">
+      {
+        w.steps.map((s, i) => (
+          <li class="step">
+            <div class="step-text">
+              <p class="step-meta">
+                <span class="num" aria-hidden="true">{i + 1}</span>
+                <a class="tag" href={pathFor(locale, s.system)}>{d.systems[s.system].name}</a>
+              </p>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              <ul>
+                {s.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </div>
+            <div class="step-shot">
+              {(STEP_SHOTS[i] ?? []).map((id) => (
+                <Shot locale={locale} id={id} sizes="(min-width: 60rem) 38rem, 94vw" />
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="change">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="change">{w.changeTitle}</h2>
+      <p class="lead">{w.changeLead}</p>
+    </div>
+    <Pipeline id="change-flow" pipeline={w.change} />
+    <ol class="change-steps">
+      {w.changeSteps.map((c) => <li>{c}</li>)}
+    </ol>
+    <Shot locale={locale} id="anspRestriction" />
+  </div>
+</section>
+
+<section class="section" aria-labelledby="flows">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="flows">{w.flowTitle}</h2>
+      <p class="lead">{w.flowLead}</p>
+    </div>
+    <Architecture labels={w.architecture} scrollHint={d.ui.scrollHint} />
+    <h3 class="flows-title">{w.architecture.flowsTitle}</h3>
+    <ol class="flows">
+      {w.architecture.flows.map((f) => <li>{f}</li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="quiet">
+  <div class="wrap quiet">
+    <div>
+      <h2 id="quiet">{w.degradedTitle}</h2>
+      <p class="lead">{w.degraded}</p>
+    </div>
+    <Shot locale={locale} id="anspAdapters" sizes="(min-width: 60rem) 36rem, 94vw" />
+  </div>
+</section>
+
+<style>
+  .step {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.25rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .step:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .step:last-child {
+    padding-bottom: 0;
+  }
+  @media (min-width: 60rem) {
+    .step {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  .step-shot {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .step-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .num {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .tag {
+    text-decoration: none;
+  }
+  .tag:hover {
+    border-color: var(--accent);
+  }
+  .step h3 {
+    font-size: 1.35rem;
+  }
+  .step-text ul {
+    color: var(--muted);
+    font-size: 0.975rem;
+    margin-bottom: 0;
+  }
+  .change-steps {
+    max-width: 52rem;
+    margin: 2.25rem 0 2.5rem;
+  }
+  .change-steps li + li {
+    margin-top: 0.8em;
+  }
+  .change-steps li::marker,
+  .flows li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .flows-title {
+    margin-top: 2.25rem;
+  }
+  .flows {
+    max-width: 52rem;
+    margin-bottom: 0;
+  }
+  .quiet {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .quiet {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 3rem;
+    }
+  }
+  .quiet .lead {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+</style>
