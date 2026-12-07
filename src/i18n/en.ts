@@ -247,7 +247,7 @@ export const en: Dict = {
         'Authority publishes geo-zones, U-space airspace and the list of certified USSPs through CISP.',
         'ANSP publishes dynamic restrictions through CISP.',
         'CISP delivers signed, versioned publications to every USSP and subscriber.',
-        'ANSP streams manned traffic to USSPs and to Authority.',
+        'ANSP streams manned traffic to USSPs, which pass it to their operators as traffic information; Authority receives the same stream for oversight.',
         'USSPs provide network Remote ID and flight records to Authority.',
         'Operators send flight intents and telemetry to their USSP and receive decisions, traffic information and alerts.',
         'USSPs and ANSP coordinate flight intents and restrictions through a shared discovery and synchronisation service (DSS).',
@@ -613,7 +613,7 @@ export const en: Dict = {
       capabilities: [
         {
           title: 'Manned traffic',
-          body: 'ADS-B surveillance feeds are normalised into one manned traffic picture and streamed to USSPs and to the authority. Each feed has its own adapter and its own switch.',
+          body: 'ADS-B surveillance feeds are normalised into one manned traffic picture and streamed to USSPs for their traffic information service. The authority receives the same stream for oversight. Each feed has its own adapter and its own switch.',
         },
         {
           title: 'Temporary restrictions',
@@ -720,7 +720,7 @@ export const en: Dict = {
       'Each track also carries its trust label, such as “as broadcast and unverified” or “as reported by a provider”, and the age of its last position. An unregistered aircraft in a restricted zone, or a mismatch between what was broadcast and the registry, opens a violation for an inspector to review.',
     mannedTitle: 'Manned aircraft',
     manned:
-      'ADS-B receivers hear the positions that manned aircraft broadcast. They feed the ANSP, which normalises them into one manned traffic picture and streams it to USSPs and to the authority. A manned aircraft in an emergency near an active drone flight is brought to the operator’s attention.',
+      'ADS-B receivers hear the positions that manned aircraft broadcast. They feed the ANSP, which normalises them into one manned traffic picture and streams it to USSPs; the authority receives it for oversight. A manned aircraft in an emergency near an active drone flight is brought to the operator’s attention.',
     silentTitle: 'A silent source is shown as silent',
     silent:
       'A receiver that stops reporting is shown as stale or silent, with the time it went quiet. A source that somebody switched off shows who did it and why. The picture never presents missing data as an empty sky.',
