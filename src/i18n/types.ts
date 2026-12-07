@@ -21,6 +21,7 @@ export type SystemKey = 'authority' | 'cisp' | 'ussp' | 'ansp';
 
 /** Product screenshots; files and sizes are in src/data/shots.ts. */
 export type ShotId =
+  | 'authorityPicture'
   | 'authorityAircraft'
   | 'authorityViolations'
   | 'authorityRegister'
@@ -28,9 +29,10 @@ export type ShotId =
   | 'usspClients'
   | 'usspIntentNew'
   | 'usspIntentAccepted'
-  | 'usspAlert'
+  | 'usspTraffic'
   | 'usspOverview'
   | 'usspAlerts'
+  | 'cispMap'
   | 'cispPublications'
   | 'cispDeliveries'
   | 'anspRestriction'

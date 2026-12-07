@@ -47,8 +47,10 @@ says nothing about plans, testing or status. `scripts/check-forbidden.mjs`
 enforces part of this; review covers the rest.
 
 Screenshots are public like everything else here: add only images of
-mock data, with no real names, places, hostnames or agencies in them, and
-give each one alt text and a caption in both dictionaries.
+mock data, with no real personal names, hostnames or agencies in them, and
+give each one alt text and a caption in both dictionaries. Map views show
+the real base map with its place names; the site's own text, alt text and
+captions included, still names no country, city or agency.
 
 ## Cloudflare Workers
 

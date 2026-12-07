@@ -12,15 +12,15 @@ const { locale } = Astro.props;
 const d = t(locale);
 const w = d.how;
 
-/** The screenshot shown beside each step of the journey, in order. */
-const STEP_SHOTS: ShotId[] = [
-  'authorityRegister',
-  'usspJoin',
-  'usspClients',
-  'usspIntentNew',
-  'usspIntentAccepted',
-  'usspAlert',
-  'authorityAircraft',
+/** The screenshots shown beside each step of the journey, in order. */
+const STEP_SHOTS: ShotId[][] = [
+  ['authorityRegister'],
+  ['usspJoin'],
+  ['usspClients'],
+  ['usspIntentNew'],
+  ['usspIntentAccepted', 'cispMap'],
+  ['usspTraffic'],
+  ['authorityPicture'],
 ];
 ---
 
@@ -53,7 +53,9 @@ const STEP_SHOTS: ShotId[] = [
               </ul>
             </div>
             <div class="step-shot">
-              <Shot locale={locale} id={STEP_SHOTS[i]!} sizes="(min-width: 60rem) 38rem, 94vw" />
+              {(STEP_SHOTS[i] ?? []).map((id) => (
+                <Shot locale={locale} id={id} sizes="(min-width: 60rem) 38rem, 94vw" />
+              ))}
             </div>
           </li>
         ))
@@ -69,12 +71,10 @@ const STEP_SHOTS: ShotId[] = [
       <p class="lead">{w.changeLead}</p>
     </div>
     <Pipeline id="change-flow" pipeline={w.change} />
-    <div class="change-grid">
-      <ol class="change-steps">
-        {w.changeSteps.map((c) => <li>{c}</li>)}
-      </ol>
-      <Shot locale={locale} id="anspRestriction" sizes="(min-width: 60rem) 30rem, 94vw" />
-    </div>
+    <ol class="change-steps">
+      {w.changeSteps.map((c) => <li>{c}</li>)}
+    </ol>
+    <Shot locale={locale} id="anspRestriction" />
   </div>
 </section>
 
@@ -124,6 +124,10 @@ const STEP_SHOTS: ShotId[] = [
       align-items: start;
     }
   }
+  .step-shot {
+    display: grid;
+    gap: 1.75rem;
+  }
   .step-meta {
     display: flex;
     align-items: center;
@@ -154,21 +158,9 @@ const STEP_SHOTS: ShotId[] = [
     font-size: 0.975rem;
     margin-bottom: 0;
   }
-  .change-grid {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 2.25rem;
-    align-items: start;
-  }
-  @media (min-width: 60rem) {
-    .change-grid {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 3rem;
-    }
-  }
   .change-steps {
-    margin: 0;
+    max-width: 52rem;
+    margin: 2.25rem 0 2.5rem;
   }
   .change-steps li + li {
     margin-top: 0.8em;

@@ -17,19 +17,21 @@ function shot(name: string, width: number, height: number, half?: number): ShotF
 }
 
 export const SHOTS: Record<ShotId, ShotFile> = {
+  authorityPicture: shot('authority-picture', 1440, 900, 720),
   authorityAircraft: shot('authority-aircraft', 415, 471),
   authorityViolations: shot('authority-violations', 1199, 424, 600),
   authorityRegister: shot('authority-register', 1440, 900, 720),
   usspJoin: shot('ussp-join', 1440, 560, 720),
   usspClients: shot('ussp-clients', 1440, 395, 720),
-  usspIntentNew: shot('ussp-intent-new', 1010, 900, 505),
+  usspIntentNew: shot('ussp-intent-new', 1440, 900, 720),
   usspIntentAccepted: shot('ussp-intent-accepted', 1440, 900, 720),
-  usspAlert: shot('ussp-alert', 479, 455),
-  usspOverview: shot('ussp-overview', 1440, 336, 720),
+  usspTraffic: shot('ussp-traffic', 1440, 884, 720),
+  usspOverview: shot('ussp-overview', 1440, 850, 720),
   usspAlerts: shot('ussp-alerts', 1199, 585, 600),
+  cispMap: shot('cisp-map', 1440, 900, 720),
   cispPublications: shot('cisp-publications', 1199, 305, 600),
   cispDeliveries: shot('cisp-deliveries', 1199, 222, 600),
-  anspRestriction: shot('ansp-restriction', 964, 890, 482),
+  anspRestriction: shot('ansp-restriction', 1440, 900, 720),
   anspInbox: shot('ansp-inbox', 1175, 447, 588),
   anspAdapters: shot('ansp-adapters', 1175, 490, 588),
 };

@@ -883,6 +883,10 @@ export const en: Dict = {
     home: 'Go to the home page',
   },
   shots: {
+    authorityPicture: {
+      alt: 'Authority console, live picture: a map of a city with a prohibited zone and aircraft symbols; beside it the aircraft list with three unmanned aircraft, two labelled registered and one unknown operator, and one manned aircraft; above the map the feed state, thresholds and counts.',
+      caption: 'Authority, live picture: direct and network Remote ID and manned traffic on one map, with the identification status and age of every aircraft.',
+    },
     authorityAircraft: {
       alt: 'Authority live picture, aircraft list: three unmanned aircraft with serial numbers, two labelled registered and one labelled unknown operator, each with height, speed and age, and one manned aircraft from the ANSP.',
       caption: 'Authority, live picture: every aircraft with its identification status and the age of its last position.',
@@ -904,24 +908,28 @@ export const en: Dict = {
       caption: 'USSP portal, machine clients: credentials for fleet software, with scopes and bound serial numbers.',
     },
     usspIntentNew: {
-      alt: 'USSP portal, the form to file an operational intent: aircraft and operator fields, then area and height.',
-      caption: 'USSP portal: filing an operational intent.',
+      alt: 'USSP portal, the form to file an operational intent: aircraft and operator fields on the left, and on the right a map with the outline of the flight area drawn as four numbered points.',
+      caption: 'USSP portal: filing an operational intent, with the flight area drawn on the map.',
     },
     usspIntentAccepted: {
       alt: 'USSP portal, an accepted intent: state accepted, decision authorised, the authorisation number, the time window, no conflicts, two conditions, and the actions activate, modify and end.',
       caption: 'USSP portal: an authorised intent with its key facts, conflicts, conditions and next actions.',
     },
-    usspAlert: {
-      alt: 'USSP portal, traffic information alerts: a critical converging-aircraft alert with time and distance at closest point, escalated to the supervisor and awaiting acknowledgement.',
-      caption: 'USSP portal, alerts during a flight: a converging aircraft, with the closest point of approach and the escalation.',
+    usspTraffic: {
+      alt: 'USSP portal, traffic information for an activated flight: a map with the operator’s aircraft and nearby tracks, a notice naming an input that is missing, and the alerts panel with a critical converging-aircraft alert showing time and distance at the closest point, escalated to the supervisor.',
+      caption: 'USSP portal, traffic information: nearby aircraft on the map and a converging-aircraft alert with the closest point of approach.',
     },
     usspOverview: {
-      alt: 'USSP supervisor console overview: a status strip of inputs (unreachable, stale, lagging, never heard, switched off, healthy), counters for escalations, critical alerts, emergency cases and non-conforming intents, and a notice naming the input that is missing.',
-      caption: 'USSP console, overview: what needs handling now, and which inputs are missing or late.',
+      alt: 'USSP supervisor console overview: a status strip of inputs (unreachable, stale, lagging, never heard, switched off, healthy), counters for escalations, critical alerts, emergency cases and non-conforming intents, a notice naming the input that is missing, the live map of tracks, and the escalated alert to handle.',
+      caption: 'USSP console, overview: what needs handling now, the live map, and which inputs are missing or late.',
     },
     usspAlerts: {
       alt: 'USSP supervisor console, alerts: one escalation to handle and three active alerts: converging aircraft, outside the authorised intent, and zone incursion.',
       caption: 'USSP console, alerts: escalations first, then every active alert.',
+    },
+    cispMap: {
+      alt: 'CISP public map: geographical zones and a U-space airspace outline drawn over a city, a legend of zone types (prohibited, authorisation required, conditional, U-space airspace, no restriction), a time control to show what applies now or at a chosen instant, and the list of features.',
+      caption: 'CISP, public map: the zones, U-space airspace and restrictions in force now or at a chosen moment, with the version of each dataset.',
     },
     cispPublications: {
       alt: 'CISP console, publications: versions of the geographical zones dataset with the time received, the publisher and the number of objects added, changed and removed; tabs for U-space airspace, dynamic restrictions and the USSP list.',
@@ -932,8 +940,8 @@ export const en: Dict = {
       caption: 'CISP console, a subscription: each delivery with its attempts and result.',
     },
     anspRestriction: {
-      alt: 'ANSP console, an active restriction: the actions extend and end now, the time window, U-space airspace, zone type, limits and reason, and the delivery state for the CISP and the DSS.',
-      caption: 'ANSP console, a restriction: its window, limits and reason, and the delivery state for each destination.',
+      alt: 'ANSP console, an active restriction: the actions extend and end now, the time window, U-space airspace, zone type, limits and reason, the delivery state for the CISP and the DSS, and the restricted volume drawn on a map of the city.',
+      caption: 'ANSP console, a restriction: its window, limits and reason, its volume on the map, and the delivery state for each destination.',
     },
     anspInbox: {
       alt: 'ANSP console, coordination inbox: an escalated non-conformance notice and an intent notice from a USSP, with the details of the selected notice and an acknowledge button.',
