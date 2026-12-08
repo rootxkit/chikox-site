@@ -214,7 +214,7 @@ export const en: Dict = {
       'Four systems and the sensors exchange a small number of well-defined flows. Each arrow is a standard format or a documented interface.',
     architecture: {
       label:
-        'Data flow: Remote ID receivers report to Authority; ADS-B receivers feed ANSP; Authority and ANSP publish through CISP; CISP delivers signed publications to USSP; ANSP sends manned traffic to Authority and USSP; USSP provides network Remote ID and flight records to Authority; operators exchange flight intents, telemetry, decisions and alerts with USSP.',
+        'Data flow: Remote ID receivers report to Authority; ADS-B receivers feed ANSP; Authority and ANSP publish through CISP; CISP delivers signed publications to USSP; ANSP sends manned traffic to USSP; USSP provides network Remote ID and flight records to Authority; operators exchange flight intents, telemetry, decisions and alerts with USSP.',
       boxes: {
         authority: { title: 'Authority', lines: ['registry, certificates,', 'oversight, audit'] },
         cisp: { title: 'CISP', lines: ['signed common', 'information'] },
@@ -247,7 +247,7 @@ export const en: Dict = {
         'Authority publishes geo-zones, U-space airspace and the list of certified USSPs through CISP.',
         'ANSP publishes dynamic restrictions through CISP.',
         'CISP delivers signed, versioned publications to every USSP and subscriber.',
-        'ANSP streams manned traffic to USSPs, which pass it to their operators as traffic information; Authority receives the same stream for oversight. The address of the stream is published through the common information service, so every provider finds it in the same place.',
+        'ANSP streams manned traffic to USSPs, which pass it to their operators as traffic information. The address of the stream is published through the common information service, so every provider finds it in the same place.',
         'USSPs provide network Remote ID and flight records to Authority.',
         'Operators send flight intents and telemetry to their USSP and receive decisions, traffic information and alerts.',
         'USSPs and ANSP coordinate flight intents and restrictions through a shared discovery and synchronisation service (DSS).',
@@ -426,7 +426,7 @@ export const en: Dict = {
         },
         {
           title: 'Live oversight picture',
-          body: 'Direct Remote ID from the authority’s receivers, network Remote ID from every USSP and manned traffic from the ANSP on one map. Each track shows its source, its age and its identification status.',
+          body: 'Direct Remote ID from the authority’s receivers and network Remote ID from every USSP on one map. Each track shows its source, its age and its identification status.',
         },
         {
           title: 'Violations',
@@ -462,7 +462,7 @@ export const en: Dict = {
       worksWith: [
         { system: 'cisp', text: 'publishes geo-zones, U-space airspace and the list of certified USSPs' },
         { system: 'ussp', text: 'receives network Remote ID, flight records and occurrence reports; answers registration checks' },
-        { system: 'ansp', text: 'receives manned traffic; sends restriction requests' },
+        { system: 'ansp', text: 'sends restriction requests' },
       ],
     },
     cisp: {
@@ -613,7 +613,7 @@ export const en: Dict = {
       capabilities: [
         {
           title: 'Manned traffic',
-          body: 'ADS-B surveillance feeds are normalised into one manned traffic picture and streamed to USSPs for their traffic information service. The authority receives the same stream for oversight. Each feed has its own adapter and its own switch.',
+          body: 'ADS-B surveillance feeds are normalised into one manned traffic picture and streamed to USSPs for their traffic information service. Each feed has its own adapter and its own switch.',
         },
         {
           title: 'Temporary restrictions',
@@ -656,7 +656,7 @@ export const en: Dict = {
       worksWith: [
         { system: 'cisp', text: 'publishes dynamic restrictions' },
         { system: 'ussp', text: 'streams manned traffic; receives flight intents and conformance notices' },
-        { system: 'authority', text: 'streams manned traffic; receives restriction requests; files occurrence reports' },
+        { system: 'authority', text: 'receives restriction requests; files occurrence reports' },
       ],
     },
   },
@@ -720,7 +720,7 @@ export const en: Dict = {
       'Each track also carries its trust label, such as “as broadcast and unverified” or “as reported by a provider”, and the age of its last position. An unregistered aircraft in a restricted zone, or a mismatch between what was broadcast and the registry, opens a violation for an inspector to review.',
     mannedTitle: 'Manned aircraft',
     manned:
-      'ADS-B receivers hear the positions that manned aircraft broadcast. They feed the ANSP, which normalises them into one manned traffic picture and streams it to USSPs; the authority receives it for oversight. A manned aircraft in an emergency near an active drone flight is brought to the operator’s attention.',
+      'ADS-B receivers hear the positions that manned aircraft broadcast. They feed the ANSP, which normalises them into one manned traffic picture and streams it to USSPs. A manned aircraft in an emergency near an active drone flight is brought to the operator’s attention.',
     silentTitle: 'A silent source is shown as silent',
     silent:
       'A receiver that stops reporting is shown as stale or silent, with the time it went quiet. A source that somebody switched off shows who did it and why. The picture never presents missing data as an empty sky.',
