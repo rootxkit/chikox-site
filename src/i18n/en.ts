@@ -247,7 +247,7 @@ export const en: Dict = {
         'Authority publishes geo-zones, U-space airspace and the list of certified USSPs through CISP.',
         'ANSP publishes dynamic restrictions through CISP.',
         'CISP delivers signed, versioned publications to every USSP and subscriber.',
-        'ANSP streams manned traffic to USSPs, which pass it to their operators as traffic information; Authority receives the same stream for oversight.',
+        'ANSP streams manned traffic to USSPs, which pass it to their operators as traffic information; Authority receives the same stream for oversight. The address of the stream is published through the common information service, so every provider finds it in the same place.',
         'USSPs provide network Remote ID and flight records to Authority.',
         'Operators send flight intents and telemetry to their USSP and receive decisions, traffic information and alerts.',
         'USSPs and ANSP coordinate flight intents and restrictions through a shared discovery and synchronisation service (DSS).',
